@@ -599,7 +599,8 @@ function render(){
       <section class="sec">
         <div class="sec-h"><h2>디데이</h2><button class="btn soft" data-act="dd-new">＋ 추가</button></div>
         ${dds.length ? `<div class="dd-list">${dds.map((d,i)=>{
-          const n = diffDays(t, d.date), lbl = n===0 ? "D-day" : n>0 ? "D-"+n : "D+"+(-n);
+          /* 기입한 날짜(D-day)를 Day 1로 친다. 그 전은 D-N, 당일부터는 Day 1, Day 2 … */
+          const n = diffDays(t, d.date), lbl = n>0 ? "D-"+n : "Day "+(1-n);
           const yr = parseD(d.date).getFullYear() !== parseD(t).getFullYear() ? parseD(d.date).getFullYear()+". " : "";
           return `<button class="dd ${n<0?"done":n<=7?"hot":""}" style="--pc:var(--p${i%5+1})" data-dd="${esc(d.id)}"><span style="min-width:0"><span class="t">${esc(d.title)}</span><span class="dt">${yr}${mdw(d.date)}</span></span><span class="n">${lbl}</span></button>`;
         }).join("")}</div>`
