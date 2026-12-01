@@ -359,7 +359,7 @@ const NOTES = [
 ];
 const BOOKS = {"창세기":"Genesis","출애굽기":"Exodus","레위기":"Leviticus","민수기":"Numbers","신명기":"Deuteronomy","여호수아":"Joshua","사사기":"Judges","룻기":"Ruth","사무엘상":"1 Samuel","사무엘하":"2 Samuel","열왕기상":"1 Kings","열왕기하":"2 Kings","역대상":"1 Chronicles","역대하":"2 Chronicles","에스라":"Ezra","느헤미야":"Nehemiah","에스더":"Esther","욥기":"Job","시편":"Psalms","잠언":"Proverbs","전도서":"Ecclesiastes","아가":"Song of Songs","이사야":"Isaiah","예레미야":"Jeremiah","예레미야애가":"Lamentations","에스겔":"Ezekiel","다니엘":"Daniel","호세아":"Hosea","요엘":"Joel","아모스":"Amos","오바댜":"Obadiah","요나":"Jonah","미가":"Micah","나훔":"Nahum","하박국":"Habakkuk","스바냐":"Zephaniah","학개":"Haggai","스가랴":"Zechariah","말라기":"Malachi","마태복음":"Matthew","마가복음":"Mark","누가복음":"Luke","요한복음":"John","사도행전":"Acts","로마서":"Romans","고린도전서":"1 Corinthians","고린도후서":"2 Corinthians","갈라디아서":"Galatians","에베소서":"Ephesians","빌립보서":"Philippians","골로새서":"Colossians","데살로니가전서":"1 Thessalonians","데살로니가후서":"2 Thessalonians","디모데전서":"1 Timothy","디모데후서":"2 Timothy","디도서":"Titus","빌레몬서":"Philemon","히브리서":"Hebrews","야고보서":"James","베드로전서":"1 Peter","베드로후서":"2 Peter","요한일서":"1 John","요한이서":"2 John","요한삼서":"3 John","유다서":"Jude","요한계시록":"Revelation"};
 const WD = ["일","월","화","수","목","금","토"];
-const PLAN = {"2026-10-01":{"ref":"사사기 15:1-20","title":"‘라맛 레히’에서 ‘엔학고레’로"},"2026-10-02":{"ref":"사사기 16:1-14","title":"밤에 삼켜지는 태양"},"2026-10-03":{"ref":"사사기 16:15-31","title":"다시 자라는 머리"},"2026-10-04":{"ref":"사사기 17:1-13","title":"기복신앙의 덫과 사유화된 종교"},"2026-10-05":{"ref":"사사기 18:1-20","title":"신앙으로 포장된 욕망"},"2026-10-06":{"ref":"사사기 18:21-31","title":"탐욕의 끝, 심판"},"2026-10-07":{"ref":"사사기 19:1-10","title":"한 레위 사람과 그의 첩"},"2026-10-08":{"ref":"사사기 19:11-21","title":"어느 노인의 환대"},"2026-10-09":{"ref":"사사기 19:22-30","title":"기브아의 비극"},"2026-10-10":{"ref":"사사기 20:1-7","title":"조작된 정의"},"2026-10-11":{"ref":"사사기 20:8-28","title":"이스라엘의 내전"},"2026-10-12":{"ref":"사사기 20:29-48","title":"폭주하는 칼날"},"2026-10-13":{"ref":"사사기 21:1-12","title":"\"이곳은 가나안 땅이더라\""},"2026-10-14":{"ref":"사사기 21:13-25","title":"이스라엘에 왕이 없으므로"},"2026-10-15":{"ref":"야고보서 1:1-11","title":"시험당하는 나그네"},"2026-10-16":{"ref":"야고보서 1:12-18","title":"시련의 끝에서 만나는 빛의 아버지"},"2026-10-17":{"ref":"야고보서 1:19-27","title":"\"속히 듣고 실천하기\""},"2026-10-18":{"ref":"야고보서 2:1-13","title":"차별이라는 죄"},"2026-10-19":{"ref":"야고보서 2:14-26","title":"\"행함으로 호흡하는 믿음\""},"2026-10-20":{"ref":"야고보서 3:1-12","title":"작지만 강력한 혀"},"2026-10-21":{"ref":"야고보서 3:13-18","title":"두 가지 지혜"},"2026-10-22":{"ref":"야고보서 4:1-12","title":"세상의 벗, 하나님의 벗"},"2026-10-23":{"ref":"야고보서 4:13-5:6","title":"안개 같은 인생"},"2026-10-24":{"ref":"야고보서 5:7-12","title":"오래 참고 인내하라"},"2026-10-25":{"ref":"야고보서 5:13-20"},"2026-10-26":{"ref":"시편 16:1-11"},"2026-10-27":{"ref":"시편 17:1-15"},"2026-10-28":{"ref":"시편 18:1-15"},"2026-10-29":{"ref":"시편 18:16-29"},"2026-10-30":{"ref":"시편 18:30-50"},"2026-10-31":{"ref":"시편 19:1-14"},"2026-11-01":{"ref":"고린도후서 1:1-11"},"2026-11-02":{"ref":"고린도후서 1:12-22"},"2026-11-03":{"ref":"고린도후서 1:23-2:17"},"2026-11-04":{"ref":"고린도후서 3:1-18"},"2026-11-05":{"ref":"고린도후서 4:1-18"},"2026-11-06":{"ref":"고린도후서 5:1-10"},"2026-11-07":{"ref":"고린도후서 5:11-21"},"2026-11-08":{"ref":"고린도후서 6:1-7:1"},"2026-11-09":{"ref":"고린도후서 7:2-16"},"2026-11-10":{"ref":"고린도후서 8:1-15"},"2026-11-11":{"ref":"고린도후서 8:16-24"},"2026-11-12":{"ref":"고린도후서 9:1-15"},"2026-11-13":{"ref":"고린도후서 10:1-18"},"2026-11-14":{"ref":"고린도후서 11:1-15"},"2026-11-15":{"ref":"고린도후서 11:16-33"},"2026-11-16":{"ref":"고린도후서 12:1-13"},"2026-11-17":{"ref":"고린도후서 12:14-21"},"2026-11-18":{"ref":"고린도후서 13:1-13"},"2026-11-19":{"ref":"시편 20:1-9"},"2026-11-20":{"ref":"시편 21:1-13"},"2026-11-21":{"ref":"시편 22:1-21"},"2026-11-22":{"ref":"시편 22:22-31"},"2026-11-23":{"ref":"시편 23:1-6"},"2026-11-24":{"ref":"시편 24:1-10"},"2026-11-25":{"ref":"시편 25:1-22"},"2026-11-26":{"ref":"이사야 40:1-11"},"2026-11-27":{"ref":"이사야 40:12-31"},"2026-11-28":{"ref":"이사야 41:1-20"},"2026-11-29":{"ref":"이사야 41:21-29"},"2026-11-30":{"ref":"이사야 42:1-25"}};
+const PLAN = {"2026-10-01":{"ref":"사사기 15:1-20","title":"‘라맛 레히’에서 ‘엔학고레’로"},"2026-10-02":{"ref":"사사기 16:1-14","title":"밤에 삼켜지는 태양"},"2026-10-03":{"ref":"사사기 16:15-31","title":"다시 자라는 머리"},"2026-10-04":{"ref":"사사기 17:1-13","title":"기복신앙의 덫과 사유화된 종교"},"2026-10-05":{"ref":"사사기 18:1-20","title":"신앙으로 포장된 욕망"},"2026-10-06":{"ref":"사사기 18:21-31","title":"탐욕의 끝, 심판"},"2026-10-07":{"ref":"사사기 19:1-10","title":"한 레위 사람과 그의 첩"},"2026-10-08":{"ref":"사사기 19:11-21","title":"어느 노인의 환대"},"2026-10-09":{"ref":"사사기 19:22-30","title":"기브아의 비극"},"2026-10-10":{"ref":"사사기 20:1-7","title":"조작된 정의"},"2026-10-11":{"ref":"사사기 20:8-28","title":"이스라엘의 내전"},"2026-10-12":{"ref":"사사기 20:29-48","title":"폭주하는 칼날"},"2026-10-13":{"ref":"사사기 21:1-12","title":"\"이곳은 가나안 땅이더라\""},"2026-10-14":{"ref":"사사기 21:13-25","title":"이스라엘에 왕이 없으므로"},"2026-10-15":{"ref":"야고보서 1:1-11","title":"시험당하는 나그네"},"2026-10-16":{"ref":"야고보서 1:12-18","title":"시련의 끝에서 만나는 빛의 아버지"},"2026-10-17":{"ref":"야고보서 1:19-27","title":"\"속히 듣고 실천하기\""},"2026-10-18":{"ref":"야고보서 2:1-13","title":"차별이라는 죄"},"2026-10-19":{"ref":"야고보서 2:14-26","title":"\"행함으로 호흡하는 믿음\""},"2026-10-20":{"ref":"야고보서 3:1-12","title":"작지만 강력한 혀"},"2026-10-21":{"ref":"야고보서 3:13-18","title":"두 가지 지혜"},"2026-10-22":{"ref":"야고보서 4:1-12","title":"세상의 벗, 하나님의 벗"},"2026-10-23":{"ref":"야고보서 4:13-5:6","title":"안개 같은 인생"},"2026-10-24":{"ref":"야고보서 5:7-12","title":"오래 참고 인내하라"},"2026-10-25":{"ref":"야고보서 5:13-20"},"2026-10-26":{"ref":"시편 16:1-11"},"2026-10-27":{"ref":"시편 17:1-15"},"2026-10-28":{"ref":"시편 18:1-15"},"2026-10-29":{"ref":"시편 18:16-29"},"2026-10-30":{"ref":"시편 18:30-50"},"2026-10-31":{"ref":"시편 19:1-14"},"2026-11-01":{"ref":"고린도후서 1:1-11"},"2026-11-02":{"ref":"고린도후서 1:12-22"},"2026-11-03":{"ref":"고린도후서 1:23-2:17"},"2026-11-04":{"ref":"고린도후서 3:1-18"},"2026-11-05":{"ref":"고린도후서 4:1-18"},"2026-11-06":{"ref":"고린도후서 5:1-10"},"2026-11-07":{"ref":"고린도후서 5:11-21"},"2026-11-08":{"ref":"고린도후서 6:1-7:1"},"2026-11-09":{"ref":"고린도후서 7:2-16"},"2026-11-10":{"ref":"고린도후서 8:1-15"},"2026-11-11":{"ref":"고린도후서 8:16-24"},"2026-11-12":{"ref":"고린도후서 9:1-15"},"2026-11-13":{"ref":"고린도후서 10:1-18"},"2026-11-14":{"ref":"고린도후서 11:1-15"},"2026-11-15":{"ref":"고린도후서 11:16-33"},"2026-11-16":{"ref":"고린도후서 12:1-13"},"2026-11-17":{"ref":"고린도후서 12:14-21"},"2026-11-18":{"ref":"고린도후서 13:1-13"},"2026-11-19":{"ref":"시편 20:1-9"},"2026-11-20":{"ref":"시편 21:1-13"},"2026-11-21":{"ref":"시편 22:1-21"},"2026-11-22":{"ref":"시편 22:22-31"},"2026-11-23":{"ref":"시편 23:1-6"},"2026-11-24":{"ref":"시편 24:1-10"},"2026-11-25":{"ref":"시편 25:1-22"},"2026-11-26":{"ref":"이사야 40:1-11"},"2026-11-27":{"ref":"이사야 40:12-31"},"2026-11-28":{"ref":"이사야 41:1-20"},"2026-11-29":{"ref":"이사야 41:21-29"},"2026-11-30":{"ref":"이사야 42:1-25"},"2026-12-01":{"ref":"이사야 43:1-13","title":"너는 내 것이라"},"2026-12-02":{"ref":"이사야 43:14-28","title":"보라 내가 새 일을 행하리니"},"2026-12-03":{"ref":"이사야 44:1-20","title":"유일하신 참 하나님"},"2026-12-04":{"ref":"이사야 44:21-45:7","title":"구원하시는 사랑과 능력"},"2026-12-05":{"ref":"이사야 45:8-17","title":"하나님의 주권"},"2026-12-06":{"ref":"이사야 45:18-25","title":"공의를 행하며 구원을 베푸시는 분"},"2026-12-07":{"ref":"이사야 46:1-13","title":"나를 누구와 비교하는가"},"2026-12-08":{"ref":"이사야 47:1-15","title":"보좌에서 티끌로"},"2026-12-09":{"ref":"이사야 48:1-11","title":"새 일을 약속하시는 하나님"},"2026-12-10":{"ref":"이사야 48:12-22","title":"처음이요 마지막이신 주"},"2026-12-11":{"ref":"이사야 49:1-13","title":"감추어진 종, 열방의 빛"},"2026-12-12":{"ref":"이사야 49:14-50:3","title":"손바닥에 새기신 이름"},"2026-12-13":{"ref":"이사야 50:4-51:8"},"2026-12-14":{"ref":"이사야 51:9-16"},"2026-12-15":{"ref":"이사야 51:17-52:12"},"2026-12-16":{"ref":"이사야 52:13-53:12"},"2026-12-17":{"ref":"이사야 54:1-17"},"2026-12-18":{"ref":"이사야 55:1-13"},"2026-12-19":{"ref":"이사야 56:1-8"},"2026-12-20":{"ref":"이사야 56:9-57:13"},"2026-12-21":{"ref":"이사야 57:14-21"},"2026-12-22":{"ref":"이사야 58:1-14"},"2026-12-23":{"ref":"이사야 59:1-21"},"2026-12-24":{"ref":"이사야 60:1-22"},"2026-12-25":{"ref":"이사야 61:1-11"},"2026-12-26":{"ref":"이사야 62:1-12"},"2026-12-27":{"ref":"이사야 63:1-14"},"2026-12-28":{"ref":"이사야 63:15-64:12"},"2026-12-29":{"ref":"이사야 65:1-16"},"2026-12-30":{"ref":"이사야 65:17-25"},"2026-12-31":{"ref":"이사야 66:1-24"}};
 const LKEY = "jubasi-docs-v1";
 
 const $ = (s, r=document) => r.querySelector(s);
@@ -442,9 +442,14 @@ function mutQT(fn, later){ const d = clone(getQT()); fn(d); d.updated = Date.now
 function refOf(date = S.date){ const q = getQT(date), p = S.plan[date] || {}; return {ref: q.ref || p.ref || "", title: q.title || p.title || "", fromPlan: !q.ref && !!p.ref}; }
 
 function engRef(ref){
-  const m = /^(.+?)\s*(\d[\d:\-–~ ]*)$/.exec((ref||"").trim()); if (!m) return null;
-  const en = BOOKS[m[1].replace(/\s/g,"")]; if (!en) return null;
-  return `${en} ${m[2].replace(/[–~]/g,"-").replace(/\s/g,"")}`;
+  const p = parseRef(ref); if (!p) return null;
+  return p.parts.map(pt => {
+    const rs = []; /* 장을 넘는 구간은 "44:21-45:7"처럼 하나로 */
+    for (const [c,a,b] of pt.spans){ const l = rs[rs.length-1];
+      if (l && l[3] === 999 && c === l[2] + 1 && a === 1){ l[2] = c; l[3] = b; } else rs.push([c,a,c,b]); }
+    return BENG[pt.book] + " " + rs.map(([c,a,ec,b]) => c === ec ? (a === 1 && b === 999 ? `${c}` : a === b ? `${c}:${a}` : `${c}:${a}-${b}`)
+      : a === 1 && b === 999 ? `${c}-${ec}` : `${c}:${a}-${ec}` + (b === 999 ? "" : `:${b}`)).join(", ");
+  }).join("; ");
 }
 function links(date){
   const {ref} = refOf(date); const e = engRef(ref); const d = parseD(date);
@@ -462,7 +467,9 @@ function verseMarks(t){
   while ((m = re.exec(t))){
     const n = +m[2], s = m.index + m[1].length, e = s + m[2].length + (m[3]||"").length;
     const lineStart = s === 0 || t[s-1] === "\n";
-    const ok = last === null ? lineStart : (n === last+1 || n === last+2 || n === 1);
+    /* "[누가복음 12장]"처럼 장·책이 바뀌는 줄 바로 다음은 어떤 절 번호로 시작해도 된다 */
+    const afterHead = lineStart && s > 0 && /(^|\n)\[[^\]\n]+\]\n$/.test(t.slice(Math.max(0, s-40), s));
+    const ok = last === null || afterHead ? lineStart : (n === last+1 || n === last+2 || n === 1);
     if (ok){ res.push([s,e]); last = m[3] ? +m[3].slice(1) : n; }
   }
   return res;
@@ -494,7 +501,14 @@ function cleanPaste(t){ return t.replace(/\r\n?/g,"\n").replace(/[ \t]+\n/g,"\n"
    날짜별 본문 범위에 맞는 구절을 뽑아 그날 QT의 개역개정 칸에 채운다(채운 본문은 다른 기록처럼 동기화). */
 const ABBR = "창 출 레 민 신 수 삿 룻 삼상 삼하 왕상 왕하 대상 대하 스 느 에 욥 시 잠 전 아 사 렘 애 겔 단 호 욜 암 옵 욘 미 나 합 습 학 슥 말 마 막 눅 요 행 롬 고전 고후 갈 엡 빌 골 살전 살후 딤전 딤후 딛 몬 히 약 벧전 벧후 요일 요이 요삼 유 계".split(" ");
 const BMAP = (()=>{ const m = {}; Object.keys(BOOKS).forEach((k,i)=>{ m[k] = ABBR[i]; m[ABBR[i]] = ABBR[i]; });
-  Object.assign(m, {"룻":"룻","욥":"욥","시":"시","아가서":"아","애가":"애","계시록":"계","출애굽":"출","창세":"창"}); return m; })();
+  Object.assign(m, {"룻":"룻","욥":"욥","시":"시","아가서":"아","애가":"애","계시록":"계","출애굽":"출","창세":"창",
+    "레위":"레","민수":"민","신명":"신","여호수아서":"수","사사":"삿","룻":"룻","에스라서":"스","느헤미야서":"느","에스더서":"에","시편서":"시","잠언서":"잠","전도":"전",
+    "이사야서":"사","예레미야서":"렘","에스겔서":"겔","다니엘서":"단","호세아서":"호","요엘서":"욜","아모스서":"암","오바댜서":"옵","요나서":"욘","미가서":"미","나훔서":"나","하박국서":"합","스바냐서":"습","학개서":"학","스가랴서":"슥","말라기서":"말",
+    "마태":"마","마가":"막","누가":"눅","요한":"요","사도":"행","로마":"롬","갈라디아":"갈","에베소":"엡","빌립보":"빌","골로새":"골","빌레몬":"몬","히브리":"히","야고보":"약","유다":"유","요한계시":"계",
+    "요한1서":"요일","요한2서":"요이","요한3서":"요삼","요1":"요일","요2":"요이","요3":"요삼","베드로1서":"벧전","베드로2서":"벧후","벧1":"벧전","벧2":"벧후"}); return m; })();
+const ONECH = new Set(["옵","몬","요이","요삼","유"]);
+const BNAME = Object.fromEntries(Object.keys(BOOKS).map((k,i)=>[ABBR[i], k]));
+const BENG = Object.fromEntries(Object.values(BOOKS).map((v,i)=>[ABBR[i], v]));
 let BIBLE = null, bibleState = "loading";
 const bibleDB = () => new Promise((res, rej)=>{ const r = indexedDB.open("gyeongoe-bible", 1);
   r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -510,39 +524,68 @@ function parseBible(raw){
   }
   return n > 20000 && B["창1"] && B["계22"] ? B : null;
 }
-/* "고린도후서 6:1-7:1", "시 23", "요 3:16", "약 4:13-5:6", "롬 8:28-39, 9:1" 같은 범위를 장·절 구간으로 */
+/* "고린도후서 6:1-7:1", "시 23", "요 3:16", "약 4:13-5:6", "롬 8:28-39, 9:1", "누가복음 12.35-48",
+   "요한1서 4:7", "유다서 3절", "본문: 마 5:1-12 (산상수훈)", "마 6:33; 눅 12:31" 같은 범위를 장·절 구간으로 */
 function parseRef(ref){
-  let s = (ref||"").replace(/[–—~∼]/g,"-").replace(/(\d+)\s*(장|편)\s*/g,"$1:").replace(/절/g,"").replace(/\s+/g," ").trim();
-  const m = /^([가-힣]+(?: [가-힣]+)*)\s*(\d.*)$/.exec(s); if (!m) return null;
-  const book = BMAP[m[1].replace(/\s/g,"")]; if (!book) return null;
-  const spans = []; let ch = null;
-  for (let seg of m[2].split(/[,;]/)){
-    seg = seg.replace(/\s/g,"").replace(/:$/,""); if (!seg) continue; let x;
+  let s = String(ref||"").normalize("NFC")
+    .replace(/[–—~∼〜－]/g,"-").replace(/[：]/g,":").replace(/[，、]/g,",").replace(/[；]/g,";")
+    .replace(/\([^)]*\)|\[[^\]]*\]|「[^」]*」|『[^』]*』/g," ")
+    .replace(/(\d)\s*\.\s*(\d)/g,"$1:$2")
+    .replace(/(\d+)\s*(장|편)\s*/g,"$1:").replace(/(\d)\s*절/g,"$1")
+    .replace(/([가-힣])\s*([1-3])\s*서/g,"$1$2서")
+    .replace(/\s+/g," ").trim();
+  const parts = []; let book = null;
+  /* 책 이름 + 숫자 덩어리를 차례로 찾는다. 책 이름이 없는 덩어리는 앞의 책을 잇는다 */
+  const re = /([가-힣]+(?:[1-3]서)?(?: [가-힣]+(?:[1-3]서)?)*)?\s*(\d[\d:,; -]*)/g; let m;
+  while ((m = re.exec(s))){
+    let b = book;
+    if (m[1]){
+      const words = m[1].split(" "); b = null;
+      for (let k = 0; k < words.length && !b; k++) b = BMAP[words.slice(k).join("")] || null;
+      if (!b){ if (parts.length) break; continue; }
+    }
+    if (!b) continue;
+    const spans = spansOf(m[2], b); if (!spans) { if (parts.length) break; else continue; }
+    book = b;
+    const last = parts[parts.length-1];
+    if (last && last.book === b && !m[1]) last.spans.push(...spans); else parts.push({book: b, spans});
+  }
+  return parts.length ? {book: parts[0].book, spans: parts[0].spans, parts} : null;
+}
+function spansOf(txt, book){
+  const spans = []; let ch = null; const one = ONECH.has(book);
+  for (let seg of txt.split(/[,;]/)){
+    seg = seg.replace(/\s/g,""); const isCh = /:$/.test(seg); seg = seg.replace(/:+$/,"").replace(/-+$/,""); if (!seg) continue; let x;
+    if (one && ch === null && !isCh && /^\d+(-\d+)?$/.test(seg) && !/:/.test(txt)) ch = 1;
     if ((x = /^(\d+):(\d+)-(\d+):(\d+)$/.exec(seg))){ const [a,b,c,d] = x.slice(1).map(Number);
       if (c < a) return null; spans.push([a,b,a===c?d:999]); for (let k=a+1;k<c;k++) spans.push([k,1,999]); if (c>a) spans.push([c,1,d]); ch = c; }
     else if ((x = /^(\d+):(\d+)-(\d+)$/.exec(seg))){ ch = +x[1]; spans.push([ch,+x[2],+x[3]]); }
     else if ((x = /^(\d+):(\d+)$/.exec(seg))){ ch = +x[1]; spans.push([ch,+x[2],+x[2]]); }
     else if ((x = /^(\d+)-(\d+)$/.exec(seg))){ if (ch === null){ for (let k=+x[1];k<=+x[2];k++) spans.push([k,1,999]); } else spans.push([ch,+x[1],+x[2]]); }
-    else if ((x = /^(\d+)$/.exec(seg))){ if (ch === null) spans.push([+x[1],1,999]); else spans.push([ch,+x[1],+x[1]]); }
+    else if ((x = /^(\d+)$/.exec(seg))){ if (ch === null || isCh) { ch = +x[1]; spans.push([ch,1,999]); } else spans.push([ch,+x[1],+x[1]]); }
     else return null;
   }
-  return spans.length ? {book, spans} : null;
+  return spans.length ? spans : null;
 }
 function bibleText(ref){
   const p = parseRef(ref); if (!p || !BIBLE) return "";
-  const out = []; let lastCh = null;
-  for (const [c, a, b] of p.spans){
-    const sel = (BIBLE[p.book + c] || []).filter(v => v[1] >= a && v[0] <= b); if (!sel.length) return "";
-    if (lastCh !== null && c !== lastCh) out.push(`[${c}장]`);
-    lastCh = c;
-    for (const [v1, v2, h, t] of sel){ if (h) out.push(h); out.push(`${v1===v2 ? v1 : v1+"-"+v2} ${t}`); }
+  const out = [], many = p.parts.length > 1;
+  for (const [pi, part] of p.parts.entries()){
+    let lastCh = null;
+    for (const [c, a, b] of part.spans){
+      const sel = (BIBLE[part.book + c] || []).filter(v => v[1] >= a && v[0] <= b); if (!sel.length) return "";
+      if (many && lastCh === null) { if (pi) out.push(""); out.push(`[${BNAME[part.book]} ${c}장]`); }
+      else if (lastCh !== null && c !== lastCh) out.push(`[${c}장]`);
+      lastCh = c;
+      for (const [v1, v2, h, t] of sel){ if (h) out.push(h); out.push(`${v1===v2 ? v1 : v1+"-"+v2} ${t}`); }
+    }
   }
   return out.join("\n");
 }
 /* 본문 칸이 비어 있거나, 전에 자동으로 채운 본문인데 범위가 바뀌었고 칠한 구절이 없으면 범위대로 채운다 */
 function autoKrv(){
   /* 서버 기록을 다 받기 전에는 채우지 않는다(같은 날짜의 기존 기록을 덮어쓰지 않도록) */
-  if (!BIBLE || !S.ready || S.editSrc === "krv") return;
+  if (!BIBLE || (!S.ready && !pending[qtId(S.date)]) || S.editSrc === "krv") return;
   const q = getQT(), r = refOf(); if (!r.ref) return;
   const cur = q.texts.krv || "", a = (q.auto||{}).krv;
   if (cur && (!a || a === r.ref || q.hl.some(h=>h.src==="krv"))) return;
@@ -551,7 +594,7 @@ function autoKrv(){
 }
 /* 설교·교육 노트: 본문 칸이 비어 있거나, 전에 자동으로 채운 본문인데 범위가 바뀌었고 칠한 구절이 없으면 범위대로 채운다 */
 function autoNote(id, force){
-  if (!BIBLE || !S.ready) return false;
+  if (!BIBLE || (!S.ready && !pending[id])) return false;
   const n = getNote(id); if (!n || !n.ref.trim() || n.type === "book" || n.type === "free") return false;
   if (!force && n.text && (!n.auto || n.auto === n.ref || n.hl.length)) return false;
   const t = bibleText(n.ref); if (!t || t === n.text) return false;
@@ -672,7 +715,8 @@ function renderNotes(type){
         <div class="paste">
           ${canFill ? `<button class="btn primary" data-act="note-fill" data-nid="${id}" style="align-self:flex-start">개역개정 ${esc(n.ref.trim())} 불러오기</button>`
             : refBad ? `<p class="muted small" style="margin:0">${parseRef(n.ref) ? "성경 파일에서 이 범위의 말씀을 찾지 못했어요. 장·절을 다시 확인해 주세요." : "본문 범위를 알아보지 못했어요. \"롬 8:28-39\", \"요한복음 3장 16절\"처럼 적어 주세요."}</p>`
-            : !BIBLE && bibleState === "none" ? `<div class="bible-box"><p style="margin:0">성경 파일을 한 번 불러오면, 본문 범위만 적어도 말씀이 저절로 채워져요.</p><label class="btn primary" for="bible-in" style="align-self:flex-start">성경 파일 불러오기</label></div>` : ""}
+            : !BIBLE && bibleState === "loading" ? `<p class="muted small" style="margin:0">성경 파일을 여는 중이에요…</p>`
+            : !BIBLE ? `<div class="bible-box"><p style="margin:0">이 기기에는 아직 성경 파일이 없어요. 한 번 불러오면 본문 범위만 적어도 말씀이 저절로 채워져요. 휴대폰 홈 화면 앱과 브라우저는 따로 보관하니, 쓰는 쪽에서 불러와 주세요.</p><label class="btn primary" for="bible-in" style="align-self:flex-start">성경 파일 불러오기</label></div>` : ""}
           <ol>
             ${e ? `<li><a href="${bg("NIV;KLB")}" target="_blank" rel="noopener">NIV·현대인의 성경으로 본문 열기 ↗</a></li>` : ""}
             <li>쓰시는 성경에서 본문을 복사해 붙여넣고 저장하면, 묵상처럼 구절에 색을 칠하고 메모를 달 수 있어요.</li>
@@ -719,7 +763,7 @@ function renderQT(){
   const bibleBox = S.src !== "krv" ? "" :
     !BIBLE ? (bibleState === "loading" ? `<p class="muted small" style="margin:0">성경 파일을 여는 중이에요…</p>` : `
       <div class="bible-box">
-        <p style="margin:0">개역개정 성경 텍스트 파일을 한 번 불러오면, 날마다 본문 범위에 맞는 말씀이 여기에 저절로 떠요. 파일은 이 기기에만 보관돼요.</p>
+        <p style="margin:0">이 기기에는 아직 성경 파일이 없어요. 개역개정 텍스트 파일을 한 번 불러오면, 날마다 본문 범위에 맞는 말씀이 여기에 저절로 떠요. 파일은 이 기기에만 보관되고, 휴대폰 홈 화면 앱과 브라우저는 따로 보관해요.</p>
         <label class="btn primary" for="bible-in" style="align-self:flex-start">성경 파일 불러오기</label>
       </div>`) :
     r.ref && !bibleText(r.ref) ? `<p class="muted small" style="margin:0">「${esc(r.ref)}」 범위를 성경 파일에서 찾지 못했어요. 범위를 "시편 25:1-22"처럼 적었는지 확인해 주세요.</p>` : "";
@@ -1022,7 +1066,17 @@ document.addEventListener("click", e=>{
   }
 });
 document.addEventListener("change", e=>{
-  if (e.target.id === "n-ref"){ const nid = e.target.dataset.nid; mutNote(nid, d=>{ d.ref = e.target.value; }); autoNote(nid); render(true); return; }
+  if (e.target.id === "n-ref"){
+    const nid = e.target.dataset.nid; mutNote(nid, d=>{ d.ref = e.target.value; }); autoNote(nid);
+    /* 다른 칸을 눌러 범위 칸을 벗어난 경우, 그 칸으로 커서가 옮겨 간 뒤에 다시 그리고 커서를 되살린다 */
+    setTimeout(()=>{
+      const a = document.activeElement, nf = a && a.dataset && a.dataset.nid === nid && a.id !== "n-ref" ? a.dataset.nf : null;
+      const ss = nf ? a.selectionStart : 0, se = nf ? a.selectionEnd : 0, y = scrollY;
+      render(true);
+      if (nf){ const b = document.querySelector(`[data-nf="${nf}"][data-nid="${nid}"]`); if (b){ b.focus({preventScroll:true}); try { b.setSelectionRange(ss, se); } catch(_){} scrollTo(0, y); } }
+    }, 0);
+    return;
+  }
   if (e.target.id === "qt-date" && e.target.value){ S.date = e.target.value; S.editSrc = null; S.editRef = false; renderQT(); }
 });
 document.addEventListener("input", e=>{
@@ -1216,9 +1270,15 @@ $("#bible-in").addEventListener("change", async e=>{
     render(true);
   } catch(_){ bibleNote("성경 파일을 읽지 못했어요. 파일을 다시 골라 주세요."); }
 });
-bibleGet().then(raw=>{ BIBLE = raw ? parseBible(raw) : null; }).catch(()=>{}).finally(()=>{
-  bibleState = BIBLE ? "ready" : "none"; bibleLabel(); if (S.tab === "qt" || S.tab === "sermon" || S.tab === "edu") render();
-});
+function bibleBoot(){
+  return bibleGet().then(raw=>{ if (!BIBLE && raw) BIBLE = parseBible(raw); }).catch(()=>{}).finally(()=>{
+    if (bibleState === "ready" && !BIBLE) return;
+    bibleState = BIBLE ? "ready" : "none"; bibleLabel(); if (S.tab === "qt" || S.tab === "sermon" || S.tab === "edu") render();
+  });
+}
+bibleBoot();
+/* 일부 휴대폰에서 기기 저장소 열기가 응답 없이 멈추는 일이 있어, 4초 안에 안 열리면 한 번 더 열고 불러오기 버튼도 보인다 */
+setTimeout(()=>{ if (bibleState !== "loading") return; bibleState = "none"; bibleLabel(); render(); bibleBoot(); }, 4000);
 $("#logout").addEventListener("click", async ()=>{
   if (Object.keys(pending).length && !confirm("아직 서버에 못 보낸 기록이 있어요. 그래도 로그아웃할까요?")) return;
   await sb.auth.signOut(); ls.set("jubasi-cache", {}); ls.set("jubasi-pending", {}); location.reload();
