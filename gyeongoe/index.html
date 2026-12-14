@@ -509,7 +509,7 @@ const BMAP = (()=>{ const m = {}; Object.keys(BOOKS).forEach((k,i)=>{ m[k] = ABB
 const ONECH = new Set(["옵","몬","요이","요삼","유"]);
 const BNAME = Object.fromEntries(Object.keys(BOOKS).map((k,i)=>[ABBR[i], k]));
 const BENG = Object.fromEntries(Object.values(BOOKS).map((v,i)=>[ABBR[i], v]));
-let BIBLE = null, bibleState = "loading";
+let BIBLE = null, bibleState = "loading"; const BIBLE_ID = "bible-krv-";
 const bibleDB = () => new Promise((res, rej)=>{ const r = indexedDB.open("gyeongoe-bible", 1);
   r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 async function bibleGet(){ const db = await bibleDB(); return new Promise((res, rej)=>{ const q = db.transaction("kv").objectStore("kv").get("krv"); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
@@ -1204,7 +1204,7 @@ function putRow(id, data){
   if (data) S.docs[id] = data; else delete S.docs[id];
 }
 async function loadAll(){
-  const jb = await loadTable("jb_docs");
+  const jb = await loadTable("jb_docs", r=>r.not("id", "like", BIBLE_ID + "%"));
   const keep = {}; for (const id of Object.keys(S.docs)) if (busy(id)) keep[id] = S.docs[id];
   S.docs = {}; S.plan = clone(PLAN);
   for (const r of jb) putRow(r.id, r.data);
@@ -1216,7 +1216,7 @@ let channel = null, liveT = 0;
 function listen(){
   if (channel) sb.removeChannel(channel);
   const on = p=>{
-    const id = (p.new && p.new.id) || (p.old && p.old.id); if (!id || busy(id)) return;
+    const id = (p.new && p.new.id) || (p.old && p.old.id); if (!id || id.startsWith(BIBLE_ID) || busy(id)) return;
     const nd = p.eventType === "DELETE" ? null : p.new.data;
     if (nd && nd.kind !== "plan" && JSON.stringify(S.docs[id]) === JSON.stringify(nd)) return;
     putRow(id, nd); cacheDocs();
@@ -1234,7 +1234,7 @@ async function refresh(){
     setSync(navigator.onLine ? "불러오지 못했어요 · 앱을 다시 열면 다시 시도해요" : "오프라인 · 저장된 기록 표시 중", true);
   }
 }
-document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState === "visible" && session){ refresh(); listen(); } });
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState === "visible" && session){ refresh(); listen(); bibleSync(); } });
 
 $("#bk-out").addEventListener("click", ()=>{
   const blob = new Blob([JSON.stringify({app:"jubasi", v:1, saved:Date.now(), docs:S.docs}, null, 1)], {type:"application/json"});
@@ -1264,21 +1264,62 @@ $("#bible-in").addEventListener("change", async e=>{
   try {
     const raw = await decodeBible(f), B = parseBible(raw);
     if (!B){ bibleNote("성경 파일 형식이 아니에요. \"창1:1 태초에…\"처럼 한 줄에 한 절씩 적힌 텍스트 파일을 골라 주세요."); return; }
-    BIBLE = B; bibleState = "ready"; bibleLabel();
-    try { await bibleSet(raw); bibleNote("성경 파일을 불러왔어요. 이제 날마다 본문 범위의 말씀이 자동으로 떠요."); }
-    catch(_){ bibleNote("성경 파일을 불러왔지만 이 기기에 저장하지 못했어요. 앱을 다시 열면 한 번 더 불러와 주세요."); }
-    render(true);
+    BIBLE = B; bibleRaw = raw; bibleState = "ready"; bibleLabel(); render(true);
+    let local = true; try { await bibleSet(raw); keepStorage(); } catch(_){ local = false; }
+    let cloud = true; try { await bibleCloudPut(raw); } catch(_){ cloud = false; }
+    bibleNote(cloud ? "성경 파일을 불러와 서버에도 보관했어요. 이제 다른 기기나 브라우저에서도 따로 불러올 필요가 없어요."
+      : local ? "성경 파일을 불러왔어요. 서버 보관은 실패해서, 인터넷이 될 때 앱을 다시 열면 다시 시도해요."
+      : "성경 파일을 불러왔지만 저장하지 못했어요. 앱을 다시 열면 한 번 더 불러와 주세요.");
   } catch(_){ bibleNote("성경 파일을 읽지 못했어요. 파일을 다시 골라 주세요."); }
 });
 function bibleBoot(){
-  return bibleGet().then(raw=>{ if (!BIBLE && raw) BIBLE = parseBible(raw); }).catch(()=>{}).finally(()=>{
+  return bibleGet().then(raw=>{ if (!BIBLE && raw && (BIBLE = parseBible(raw))) bibleRaw = raw; }).catch(()=>{}).finally(()=>{
     if (bibleState === "ready" && !BIBLE) return;
     bibleState = BIBLE ? "ready" : "none"; bibleLabel(); if (S.tab === "qt" || S.tab === "sermon" || S.tab === "edu") render();
+    bibleSync();
   });
+}
+/* ---------- 성경 파일 서버 보관 ----------
+   휴대폰 브라우저는 한동안 열지 않은 사이트의 기기 저장소를 지우기도 한다(아이폰 사파리는 7일).
+   그래서 불러온 성경 파일을 책별로 나눠 로그인한 사람만 읽을 수 있는 기록 표(jb_docs, id "bible-krv-NN")에도 보관하고,
+   기기에 파일이 없으면 서버에서 받아 온다. 평소 기록 동기화에는 섞이지 않는다. */
+let bibleRaw = "", bibleSyncing = false, bibleCloudTried = false;
+function keepStorage(){ try { navigator.storage?.persist?.(); } catch(_){} }
+function bibleChunks(raw){
+  const books = []; let key = null;
+  for (const l of String(raw).split(/\r?\n/)){
+    const line = l.trim(), m = /^([가-힣]+)\d+:\d/.exec(line); if (!m) continue;
+    if (m[1] !== key){ key = m[1]; books.push([]); } books[books.length-1].push(line);
+  }
+  return books.map((ls, i)=>({id: BIBLE_ID + String(i+1).padStart(2, "0"), data: {kind: "bible", text: ls.join("\n")}}));
+}
+async function bibleCloudPut(raw){
+  const rows = bibleChunks(raw);
+  for (let i = 0; i < rows.length; i += 6){ const r = await sb.from("jb_docs").upsert(rows.slice(i, i+6)); if (r.error) throw r.error; }
+}
+async function bibleCloudCount(){
+  const r = await sb.from("jb_docs").select("id", {count: "exact", head: true}).like("id", BIBLE_ID + "%"); if (r.error) throw r.error; return r.count || 0;
+}
+async function bibleCloudGet(){
+  const r = await sb.from("jb_docs").select("id,data").like("id", BIBLE_ID + "%").order("id"); if (r.error) throw r.error;
+  return (r.data || []).map(x => (x.data && x.data.text) || "").join("\n");
+}
+async function bibleSync(){
+  if (!session || bibleSyncing || bibleState === "loading") return; bibleSyncing = true;
+  try {
+    if (BIBLE){ if (bibleRaw && await bibleCloudCount() < 60) await bibleCloudPut(bibleRaw); return; }
+    if (bibleCloudTried) return; bibleCloudTried = true;
+    bibleNote("서버에 보관한 성경 파일을 받아 오는 중이에요…");
+    const raw = await bibleCloudGet(), B = raw && parseBible(raw);
+    if (!B){ showNotice(""); return; }
+    BIBLE = B; bibleRaw = raw; bibleState = "ready"; bibleLabel(); showNotice(""); render();
+    bibleSet(raw).then(keepStorage).catch(()=>{});
+  } catch(_){ bibleCloudTried = false; if (!BIBLE) showNotice(""); }
+  finally { bibleSyncing = false; }
 }
 bibleBoot();
 /* 일부 휴대폰에서 기기 저장소 열기가 응답 없이 멈추는 일이 있어, 4초 안에 안 열리면 한 번 더 열고 불러오기 버튼도 보인다 */
-setTimeout(()=>{ if (bibleState !== "loading") return; bibleState = "none"; bibleLabel(); render(); bibleBoot(); }, 4000);
+setTimeout(()=>{ if (bibleState !== "loading") return; bibleState = "none"; bibleLabel(); render(); bibleBoot(); bibleSync(); }, 4000);
 $("#logout").addEventListener("click", async ()=>{
   if (Object.keys(pending).length && !confirm("아직 서버에 못 보낸 기록이 있어요. 그래도 로그아웃할까요?")) return;
   await sb.auth.signOut(); ls.set("jubasi-cache", {}); ls.set("jubasi-pending", {}); location.reload();
@@ -1303,7 +1344,7 @@ $("#li-signup").addEventListener("click", async ()=>{
 function showApp(on){ $("#login").hidden = on; $("#app").hidden = !on; }
 sb.auth.onAuthStateChange((ev, s)=>{
   const was = !!session; session = s;
-  if (s && !was){ showApp(true); render(true); refresh(); listen(); }
+  if (s && !was){ showApp(true); render(true); refresh(); listen(); bibleSync(); }
   if (!s){ showApp(false); }
 });
 
