@@ -82,13 +82,14 @@ a{color:var(--accent-deep)}
 
 /* 아래쪽 메뉴 */
 .tabs{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  display:flex;align-items:center;gap:4px;padding:6px;background:var(--nav);border-radius:999px;box-shadow:0 10px 30px rgb(10 30 20 / .28)}
-.tabs button{border:0;background:var(--nav-btn);color:var(--nav-ink);height:clamp(34px,10vw,42px);min-width:clamp(34px,10vw,42px);border-radius:999px;
+  display:flex;align-items:center;gap:3px;padding:6px;background:var(--nav);border-radius:999px;box-shadow:0 10px 30px rgb(10 30 20 / .28)}
+.tabs button{border:0;background:var(--nav-btn);color:var(--nav-ink);height:clamp(32px,9.2vw,42px);min-width:clamp(32px,9.2vw,42px);border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;transition:background .2s,padding .2s}
 .tabs svg{width:19px;height:19px;flex:none}
 .tabs .lb{display:none;font-size:14px;font-weight:600;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);padding:0 16px 0 13px}
 .tabs button[aria-selected="true"] .lb{display:inline}
+@media (max-width:350px){.tabs button[aria-selected="true"]{padding:0}.tabs button[aria-selected="true"] .lb{display:none}}
 
 section.panel{padding-top:18px;display:flex;flex-direction:column;gap:18px}
 .card{background:var(--surface);border:0;border-radius:28px;padding:20px;box-shadow:0 1px 2px rgb(0 0 0 / .04)}
@@ -130,7 +131,9 @@ textarea.field{resize:vertical;min-height:220px;overflow:hidden}
 .src-tabs button{flex:1 0 auto;border:0;background:none;padding:9px 14px;font-size:14px;font-weight:600;color:var(--muted);border-radius:999px;white-space:nowrap}
 .src-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 .src-tabs .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-left:6px;vertical-align:middle;opacity:.8}
-.passage{font-size:17.5px;line-height:1.95;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;max-width:62ch}
+.passage,.rtext{font-size:17.5px;line-height:1.95;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;max-width:62ch}
+.rtext .vn{font-size:.62em;font-weight:700;color:var(--gold);vertical-align:.45em;padding-right:2px}
+.rtext .ph{font-weight:700;color:var(--accent-deep,var(--accent))}
 .passage .vn{font-size:.62em;font-weight:700;color:var(--gold);vertical-align:.45em;padding-right:2px}
 mark.hl{color:inherit;border-radius:4px;padding:.08em 0;cursor:pointer}
 .hl-y{background:var(--hl-y)} .hl-g{background:var(--hl-g)} .hl-b{background:var(--hl-b)} .hl-p{background:var(--hl-p)}
@@ -257,6 +260,38 @@ dialog::backdrop{background:rgb(8 20 14 / .5)}
 .ntitle{font-size:22px;font-weight:700}
 .nmeta{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:8px}
 
+/* 말씀 1장 읽기 */
+.rd-board{background:var(--box1);border-radius:32px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.rd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rd-stat{background:var(--surface);border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.rd-stat b{font-family:var(--f-display);font-size:clamp(22px,7vw,30px);font-weight:800;line-height:1.15;color:var(--accent-deep);white-space:nowrap}
+.rd-stat b small{font-size:.55em;margin-left:2px}
+.rd-stat span{font-size:12px;color:var(--muted);font-weight:600}
+.rd-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;background:var(--surface);border-radius:24px;padding:12px}
+.rd-cal .wd{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center}
+.rd-cal .wd:first-child{color:var(--sun)} .rd-cal .wd:nth-child(7){color:var(--sat)}
+.rd-day{aspect-ratio:1;max-height:44px;justify-self:center;width:100%;max-width:44px;border:0;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums;padding:0;color:var(--ink)}
+.rd-day.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.rd-day.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.rd-day.on.today{box-shadow:inset 0 0 0 2px var(--accent-deep)}
+.rd-day:disabled{opacity:.35;cursor:default}
+.rd-msg{margin:0 6px;font-size:14px;font-weight:600;color:var(--accent-deep)}
+.rd-head{display:flex;align-items:center;gap:8px}
+.rd-head h1{flex:1 1 auto;min-width:0}
+.rd-head .iconbtn{background:var(--field);box-shadow:none;flex:none}
+.rd-pick{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;align-items:center;margin-top:12px}
+select.field{appearance:none;-webkit-appearance:none;padding:12px 34px 12px 15px;line-height:1.4;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%235A6B60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center}
+.rd-done{width:100%;min-height:58px;margin-top:18px;border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--accent-deep);font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.rd-done .ck{width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:14px}
+.rd-done[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.rd-done[aria-pressed="true"] .ck{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+.rd-fold{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#p-read .nlist{background:var(--box5)}
+.ncard[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.ncard .ok{color:var(--accent-deep);font-weight:700}
+
 /* 백업·로그인 */
 .backup{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:30px;padding:16px 18px;border-radius:28px;background:color-mix(in srgb,var(--surface) 60%,transparent);font-size:13px;color:var(--muted)}
 #login{min-height:86dvh;display:grid;place-items:center}
@@ -290,6 +325,7 @@ dialog::backdrop{background:rgb(8 20 14 / .5)}
 묵상</h1>
     <nav class="tabs" role="tablist" id="tabs" aria-label="메뉴">
       <button role="tab" data-tab="qt" aria-selected="true" aria-label="묵상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/></svg><span class="lb">묵상</span></button>
+      <button role="tab" data-tab="read" aria-selected="false" aria-label="말씀 1장 읽기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15 2 2 4-4"/></svg><span class="lb">1장</span></button>
       <button role="tab" data-tab="sermon" aria-selected="false" aria-label="설교"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span class="lb">설교</span></button>
       <button role="tab" data-tab="edu" aria-selected="false" aria-label="교육"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c3 2.2 9 2.2 12 0v-4.5"/></svg><span class="lb">교육</span></button>
       <button role="tab" data-tab="book" aria-selected="false" aria-label="독서"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h12v-3"/></svg><span class="lb">독서</span></button>
@@ -300,6 +336,7 @@ dialog::backdrop{background:rgb(8 20 14 / .5)}
   </div>
   <div id="notice" class="notice" hidden></div>
   <section class="panel" id="p-qt"></section>
+  <section class="panel" id="p-read" hidden></section>
   <section class="panel" id="p-sermon" hidden></section>
   <section class="panel" id="p-edu" hidden></section>
   <section class="panel" id="p-book" hidden></section>
@@ -379,7 +416,8 @@ const S = {
   plan: JSON.parse(JSON.stringify(PLAN)), docs: {}, ready: false,
   q: "", qCats: [], qType: "all",
   openPick: new Set(), editPr: null, armed: null,
-  unlocked: false, noteOpen: {sermon:null, edu:null, book:null, free:null}, noteEditText: null
+  unlocked: false, noteOpen: {sermon:null, edu:null, book:null, free:null}, noteEditText: null,
+  rdOpen: null, rdNew: false, rdDraft: null, rdShow: false, rdMore: 0
 };
 /* ---------- saving: Supabase. 실패하면 기기에 쌓아 두었다가 연결되면 다시 보낸다 ---------- */
 const SB_URL = "https://hqkevnklspswfcsroxxp.supabase.co";
@@ -743,6 +781,128 @@ function renderNotes(type){
     <div class="note card"><h3>카테고리</h3>${chips("note-cat:"+id, n.cats, NCATS)}</div>`;
 }
 
+/* ---------- 말씀 1장 읽기 챌린지 ----------
+   읽은 장마다 기록 하나(kind:"read")를 둔다. 아직 체크·소감·적용을 적지 않은 오늘 몫은 저장하지 않은 초안으로만 보여 준다. */
+const CHN = [50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+const BSK = "gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam ezk dan hos jol amo oba jnh mic nam hab zep hag zec mal mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev".split(" ");
+const chUnit = b => b === "시" ? "편" : "장";
+const rdRef = (b, c) => `${BNAME[b] || b} ${c}${chUnit(b)}`;
+function blankRead(){ return {kind:"read", date:todayStr(), book:"창", ch:1, done:false, doneAt:null, feel:"", apply:"", cats:[], created:Date.now(), updated:Date.now()}; }
+const readDocs = () => Object.entries(S.docs).filter(([,d])=>d.kind==="read").map(([id,d])=>({id,...blankRead(),...d}))
+  .sort((a,b)=>(b.date||"").localeCompare(a.date||"") || (b.created||0)-(a.created||0));
+function rdNext(b, c){ const i = ABBR.indexOf(b); return c < CHN[i] ? [b, c+1] : [ABBR[(i+1) % 66], 1]; }
+function rdPrev(b, c){ if (c > 1) return [b, c-1]; const i = (ABBR.indexOf(b) + 65) % 66; return [ABBR[i], CHN[i]]; }
+function rdSuggest(){ const last = readDocs().find(d=>d.done); return last ? rdNext(last.book, last.ch) : ["창", 1]; }
+function rdDraft(){
+  const t = todayStr(), dr = S.rdDraft;
+  if (dr && dr.set && (S.rdNew || dr.date === t)) return dr;
+  const [book, ch] = rdSuggest(); return {date:t, book, ch};
+}
+function setDraft(patch){ S.rdDraft = {...rdDraft(), ...patch, set:true}; S.rdNew = true; ls.set("gyeongoe-rd-draft", S.rdDraft); }
+const rdId = () => S.rdOpen && S.docs[S.rdOpen] && S.docs[S.rdOpen].kind === "read" ? S.rdOpen : null;
+function curRead(){ const id = rdId(); return id ? {id, ...blankRead(), ...S.docs[id]} : {id:null, ...blankRead(), ...rdDraft()}; }
+/* 지금 보고 있는 기록을 고친다. 초안이면 이때 처음 저장하고 true를 돌려준다 */
+function mutRead(fn, later){
+  let id = rdId(), d, made = false;
+  if (id) d = clone({...blankRead(), ...S.docs[id]});
+  else { const dr = rdDraft(); id = "rd-" + rid(); d = {...blankRead(), date:dr.date, book:dr.book, ch:dr.ch}; made = true;
+    S.rdOpen = id; S.rdNew = false; S.rdDraft = null; ls.set("gyeongoe-rd-draft", null); }
+  fn(d); setDoc(id, d, later); return made;
+}
+function rdText(b, c){
+  if (!BIBLE) return "";
+  const out = []; for (const [v1, v2, h, t] of (BIBLE[b + c] || [])){ if (h) out.push(h); out.push(`${v1===v2 ? v1 : v1+"-"+v2} ${t}`); }
+  return out.join("\n");
+}
+function rdStats(all){
+  const t = todayStr(), done = all.filter(d=>d.done), days = new Set(done.map(d=>d.date));
+  let streak = 0, cur = days.has(t) ? t : addDays(t, -1);
+  while (days.has(cur)){ streak++; cur = addDays(cur, -1); }
+  const ym = t.slice(0, 7);
+  return {days, streak, todayDone: days.has(t), total: done.length, month: [...days].filter(d=>d.startsWith(ym)).length};
+}
+function renderRead(){
+  const el = $("#p-read"), all = readDocs(), t = todayStr();
+  if (!rdId()) S.rdOpen = null;
+  if (!S.rdOpen && !S.rdNew){ const td = all.find(d=>d.date===t); if (td) S.rdOpen = td.id; }
+  const r = curRead(), st = rdStats(all), bi = ABBR.indexOf(r.book), n = CHN[bi] || 1;
+
+  /* 최근 4주 달력: 이번 주 토요일까지 28칸 */
+  const start = addDays(t, -parseD(t).getDay() - 21);
+  const cal = WD.map(w=>`<span class="wd">${w}</span>`).join("") + Array.from({length:28}, (_, i)=>{
+    const d = addDays(start, i), fut = d > t, on = st.days.has(d);
+    return `<button class="rd-day ${on?"on":""} ${d===t?"today":""}" data-act="rd-day" data-d="${d}" ${fut?"disabled":""} aria-label="${korDate(d)}${on?" 읽음":""}">${+d.slice(8)}</button>`;
+  }).join("");
+  const msg = st.todayDone ? `오늘도 읽었어요. ${st.streak}일째 이어 가는 중이에요.`
+    : st.streak ? `어제까지 ${st.streak}일 이어 읽었어요. 오늘 한 장 읽으면 ${st.streak+1}일째예요.`
+    : st.total ? "오늘 한 장으로 다시 이어 가 보세요." : "오늘 한 장으로 챌린지를 시작해 보세요.";
+
+  const text = rdText(r.book, r.ch), url = `https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=${BSK[bi]}&chap=${r.ch}`;
+  const passage = BIBLE ? (text ? `<div class="rtext" style="margin-top:18px">${passageHTML(text, [], true)}</div>`
+      : `<p class="muted small" style="margin:14px 0 0">성경 파일에서 ${esc(rdRef(r.book, r.ch))}을 찾지 못했어요. <a href="${url}" target="_blank" rel="noopener">대한성서공회에서 열기 ↗</a></p>`)
+    : bibleState === "loading" ? `<p class="muted small" style="margin:14px 0 0">성경 파일을 여는 중이에요…</p>`
+    : `<div class="bible-box" style="margin-top:14px">
+        <p style="margin:0">이 기기에 성경 파일을 불러오면 고른 장의 말씀이 여기에 바로 떠요. 지금은 대한성서공회 사이트에서 읽을 수 있어요.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" href="${url}" target="_blank" rel="noopener">${esc(rdRef(r.book, r.ch))} 읽으러 가기 ↗</a><label class="btn" for="bible-in">성경 파일 불러오기</label></div>
+      </div>`;
+  const folded = r.done && !S.rdShow && BIBLE && text;
+  const opts = ABBR.map((a, i)=>`${i===0 ? `<optgroup label="구약">` : i===39 ? `</optgroup><optgroup label="신약">` : ""}<option value="${a}" ${a===r.book?"selected":""}>${BNAME[a]}</option>`).join("") + "</optgroup>";
+  const chOpts = Array.from({length:n}, (_, i)=>`<option value="${i+1}" ${i+1===+r.ch?"selected":""}>${i+1}${chUnit(r.book)}</option>`).join("");
+
+  const shown = all.slice(0, 20 + S.rdMore);
+  const list = all.length ? `<div class="nlist">${shown.map(x=>`
+      <button class="ncard" data-act="rd-open" data-id="${x.id}" aria-current="${x.id===r.id}">
+        <span class="nbadge"><small>${+x.date.slice(5,7)}월</small><b>${+x.date.slice(8,10)}</b></span>
+        <span class="nm">${x.done ? `<span class="ok">✓ 읽음</span>` : "읽는 중"}</span>
+        <span class="nt">${esc(rdRef(x.book, x.ch))}</span>
+        ${(x.feel||x.apply) ? `<span class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((x.feel||x.apply).trim().split("\n")[0])}</span>` : ""}
+      </button>`).join("")}</div>
+      ${all.length > shown.length ? `<button class="btn" data-act="rd-more" style="align-self:center">이전 기록 더 보기 (${all.length - shown.length})</button>` : ""}`
+    : `<div class="empty">한 장을 읽고 체크하면 여기에 날짜별로 쌓여요. 소감과 적용점은 찾기 탭에서도 모아볼 수 있어요.</div>`;
+
+  el.innerHTML = `
+    <div class="rd-board">
+      <div class="rd-stats">
+        <div class="rd-stat"><b>${st.streak}<small>일</small></b><span>연속으로 읽음</span></div>
+        <div class="rd-stat"><b>${st.month}<small>일</small></b><span>이번 달 읽은 날</span></div>
+        <div class="rd-stat"><b>${st.total}<small>장</small></b><span>지금까지 읽은 말씀</span></div>
+      </div>
+      <div class="rd-cal" aria-label="최근 4주 읽은 날">${cal}</div>
+      <p class="rd-msg">${msg}</p>
+    </div>
+
+    <div class="card">
+      <div class="datebar">
+        <input type="date" id="rd-date" value="${esc(r.date)}" max="${t}" aria-label="읽은 날">
+        <span style="margin-left:auto"></span>
+        ${r.id ? `<button class="btn danger ${S.armed===r.id?"armed":""}" data-act="rd-del" data-id="${r.id}">${S.armed===r.id ? "정말 삭제" : "기록 삭제"}</button>` : ""}
+      </div>
+      <p class="eyebrow" style="margin-top:14px">말씀 1장 읽기 · ${korDate(r.date)}</p>
+      <div class="rd-head">
+        <h1 class="ref">${esc(rdRef(r.book, r.ch))}</h1>
+        <button class="iconbtn" data-act="rd-step" data-n="-1" aria-label="앞 장">‹</button>
+        <button class="iconbtn" data-act="rd-step" data-n="1" aria-label="다음 장">›</button>
+      </div>
+      <div class="rd-pick">
+        <select class="field" id="rd-book" aria-label="성경">${opts}</select>
+        <select class="field" id="rd-ch" aria-label="장">${chOpts}</select>
+      </div>
+      ${folded ? `<div class="rd-fold"><span class="muted small" style="margin-right:auto">다 읽은 장이라 본문을 접어 두었어요.</span><button class="btn" data-act="rd-show">본문 다시 보기</button></div>` : passage}
+      <button class="rd-done" data-act="rd-done" aria-pressed="${!!r.done}"><span class="ck">✓</span>${r.done ? "다 읽었어요" : "다 읽었으면 체크"}</button>
+    </div>
+
+    <div class="notes">
+      <div class="note card"><h3>소감</h3>
+        <textarea class="field" data-rf="feel" placeholder="이 장을 읽으며 받은 마음과 깨달은 점">${esc(r.feel)}</textarea></div>
+      <div class="note card"><h3>적용점</h3>
+        <textarea class="field" data-rf="apply" placeholder="오늘 삶에서 구체적으로 실천할 것">${esc(r.apply)}</textarea>
+        ${pick("rd:" + (r.id || "new"), r.cats || [], NCATS)}</div>
+    </div>
+
+    <div class="sec-h"><h2>읽은 기록</h2><button class="btn" data-act="rd-new">＋ 새로 읽기</button></div>
+    ${list}`;
+}
+
 /* ---------- prayer lock ---------- */
 function renderLock(){
   $("#p-pray").innerHTML = `
@@ -874,7 +1034,7 @@ function renderPray(){
 }
 
 /* ---------- render: search ---------- */
-const TYPES = [{k:"all",n:"전체"},{k:"memo",n:"본문 메모"},{k:"feel",n:"느낀 점"},{k:"apply",n:"적용점"},{k:"ask",n:"궁금증"},{k:"song",n:"찬양"},{k:"sermon",n:"설교 노트"},{k:"edu",n:"교육 노트"},{k:"book",n:"독서 노트"},{k:"free",n:"메모"},{k:"prayer",n:"기도제목"}];
+const TYPES = [{k:"all",n:"전체"},{k:"memo",n:"본문 메모"},{k:"feel",n:"느낀 점"},{k:"apply",n:"적용점"},{k:"ask",n:"궁금증"},{k:"song",n:"찬양"},{k:"read",n:"1장 읽기"},{k:"sermon",n:"설교 노트"},{k:"edu",n:"교육 노트"},{k:"book",n:"독서 노트"},{k:"free",n:"메모"},{k:"prayer",n:"기도제목"}];
 function records(){
   const out = [];
   for (const [id,d] of Object.entries(S.docs)){
@@ -883,6 +1043,10 @@ function records(){
       (d.quotes||[]).forEach(q=>{ if (q.text || q.memo) out.push({type:tn, date:d.date, ref:`${d.title || "제목 없음"}${q.page ? " · " + q.page + "쪽" : ""}`, quote:q.text, text:q.memo||"", cats:q.cats||[], go:{tab:tn, note:id, el:"q-"+q.id}, ts:d.updated}); });
       out.push({type:tn, date:d.date, ref:[d.title || (d.type==="free" ? "" : "제목 없음"), d.speaker, d.ref].filter(Boolean).join(" · "), text:[d.content, d.apply ? "적용: " + d.apply : ""].filter(Boolean).join("\n"), cats:d.cats||[], go:{tab:tn, note:id}, ts:d.updated});
       (d.hl||[]).forEach(h=>{ if (h.memo || (h.cats||[]).length) out.push({type:"memo", date:d.date, ref:`${T.one} · ${d.title || "제목 없음"}`, quote:h.text, text:h.memo||"", cats:h.cats||[], go:{tab:tn, note:id, el:"hl-"+h.id}, ts:h.ts||d.updated}); });
+      continue;
+    }
+    if (d.kind === "read"){
+      if (d.feel || d.apply) out.push({type:"read", date:d.date, ref:rdRef(d.book, d.ch), text:[d.feel, d.apply ? "적용: " + d.apply : ""].filter(Boolean).join("\n"), cats:d.cats||[], go:{tab:"read", rd:id}, ts:d.updated});
       continue;
     }
     if (d.kind === "prayer" && !S.unlocked) continue;
@@ -933,7 +1097,7 @@ function renderSearch(full){
 }
 
 /* ---------- tabs + render dispatch ---------- */
-const PANELS = {qt:renderQT, sermon:()=>renderNotes("sermon"), edu:()=>renderNotes("edu"), book:()=>renderNotes("book"), free:()=>renderNotes("free"), pray:renderPray, search:renderSearch};
+const PANELS = {qt:renderQT, read:renderRead, sermon:()=>renderNotes("sermon"), edu:()=>renderNotes("edu"), book:()=>renderNotes("book"), free:()=>renderNotes("free"), pray:renderPray, search:renderSearch};
 function typingIn(el){ const a = document.activeElement; return a && el.contains(a) && a.matches("textarea, input:not([type=checkbox]):not([type=date]):not([type=time])"); }
 function render(force){
   const el = $("#p-"+S.tab);
@@ -942,7 +1106,7 @@ function render(force){
   if (S.tab === "search" && !force && el.innerHTML) renderSearch(false); else PANELS[S.tab]();
 }
 document.addEventListener("focusout", ()=>setTimeout(()=>{ const el = $("#p-"+S.tab); if (el.dataset.stale && !typingIn(el)) render(); }, 50));
-const PAGE_T = {qt:"오늘의\n묵상", sermon:"설교\n노트", edu:"교육\n노트", book:"독서\n노트", free:"자유\n메모", pray:"오늘의\n기도", search:"기록\n찾기"};
+const PAGE_T = {qt:"오늘의\n묵상", read:"말씀\n1장 읽기", sermon:"설교\n노트", edu:"교육\n노트", book:"독서\n노트", free:"자유\n메모", pray:"오늘의\n기도", search:"기록\n찾기"};
 function setTab(t){
   S.tab = t; S.armed = null;
   $("#pagetitle").textContent = PAGE_T[t] || "";
@@ -962,6 +1126,7 @@ document.addEventListener("click", e=>{
     const tog = arr => arr.includes(cat) ? arr.filter(x=>x!==cat) : [...arr, cat];
     if (key === "q"){ S.qCats = tog(S.qCats); chip.setAttribute("aria-pressed", S.qCats.includes(cat)); renderSearch(false); return; }
     const [kind, id, sub] = key.split(":");
+    if (kind === "rd"){ if (mutRead(d=>{ d.cats = tog(d.cats||[]); })) { renderRead(); return; } }
     if (kind === "note-cat") mutNote(id, d=>{ d.cats = tog(d.cats); });
     if (kind === "nq") mutNote(id, d=>{ const q = d.quotes.find(x=>x.id===sub); if (q) q.cats = tog(q.cats||[]); });
     if (kind === "nhl") mutNote(id, d=>{ const h = d.hl.find(x=>x.id===sub); if (h) h.cats = tog(h.cats||[]); });
@@ -980,6 +1145,7 @@ document.addEventListener("click", e=>{
   if (qtb){ S.qType = qtb.dataset.qtype; document.querySelectorAll("[data-qtype]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.qtype===S.qType)); renderSearch(false); return; }
   const res = t.closest("[data-res]");
   if (res){ const r = lastResults[+res.dataset.res]; if (!r) return;
+    if (r.go.rd){ S.rdOpen = r.go.rd; S.rdNew = false; S.rdShow = false; setTab("read"); return; }
     if (r.go.note){ S.noteOpen[r.go.tab] = r.go.note; S.noteEditText = null; setTab(r.go.tab); }
     else if (r.go.tab){ setTab(r.go.tab); return; }
     else { S.date = r.go.date; if (r.go.src) S.src = r.go.src; setTab("qt"); }
@@ -990,8 +1156,28 @@ document.addEventListener("click", e=>{
 
   const a = t.closest("[data-act]"); if (!a) return;
   const act = a.dataset.act, id = a.dataset.id;
-  if (act !== "del-hl" && act !== "pr-del" && act !== "note-del" && act !== "q-del") S.armed = null;
+  if (act !== "del-hl" && act !== "pr-del" && act !== "note-del" && act !== "q-del" && act !== "rd-del") S.armed = null;
   switch (act){
+    case "rd-step": {
+      const r = curRead(), [b, c] = (+a.dataset.n > 0 ? rdNext : rdPrev)(r.book, +r.ch);
+      if (r.id) mutRead(d=>{ d.book = b; d.ch = c; }); else setDraft({book:b, ch:c});
+      S.rdShow = false; renderRead(); break; }
+    case "rd-done": {
+      mutRead(d=>{ d.done = !d.done; d.doneAt = d.done ? Date.now() : null; });
+      S.rdShow = false; renderRead(); break; }
+    case "rd-show": S.rdShow = true; renderRead(); break;
+    case "rd-new": S.rdOpen = null; S.rdNew = true; S.rdDraft = null; S.rdShow = false; renderRead(); window.scrollTo(0,0); break;
+    case "rd-open": S.rdOpen = id; S.rdNew = false; S.rdShow = false; renderRead(); window.scrollTo(0,0); break;
+    case "rd-more": S.rdMore += 30; renderRead(); break;
+    case "rd-day": {
+      const d = a.dataset.d, hit = readDocs().find(x=>x.date===d);
+      S.rdShow = false;
+      if (hit){ S.rdOpen = hit.id; S.rdNew = false; }
+      else { const [book, ch] = rdSuggest(); S.rdOpen = null; S.rdNew = true; S.rdDraft = {date:d, book, ch, set:true}; }
+      renderRead(); break; }
+    case "rd-del":
+      if (S.armed !== id){ S.armed = id; renderRead(); break; }
+      S.armed = null; delDoc(id); S.rdOpen = null; S.rdNew = false; renderRead(); window.scrollTo(0,0); break;
     case "day": S.date = addDays(S.date, +a.dataset.n); S.editSrc = null; S.editRef = false; renderQT(); break;
     case "today": S.date = todayStr(); S.editSrc = null; S.editRef = false; renderQT(); break;
     case "ref-edit": S.editRef = true; renderQT(); $("#ref-in")?.focus(); break;
@@ -1077,6 +1263,13 @@ document.addEventListener("change", e=>{
     }, 0);
     return;
   }
+  if (e.target.id === "rd-book" || e.target.id === "rd-ch" || (e.target.id === "rd-date" && e.target.value)){
+    const k = e.target.id.slice(3), v = e.target.value;
+    const patch = k === "book" ? {book:v, ch:1} : k === "ch" ? {ch:+v} : {date:v};
+    if (rdId()) mutRead(d=>Object.assign(d, patch)); else setDraft(patch);
+    if (k !== "date") S.rdShow = false;
+    renderRead(); return;
+  }
   if (e.target.id === "qt-date" && e.target.value){ S.date = e.target.value; S.editSrc = null; S.editRef = false; renderQT(); }
 });
 document.addEventListener("input", e=>{
@@ -1091,6 +1284,7 @@ document.addEventListener("input", e=>{
     return;
   }
   if (t.dataset.qf){ const qf = t.dataset.qf, qid = t.dataset.qid; mutNote(t.dataset.nid, d=>{ const q = d.quotes.find(x=>x.id===qid); if (q) q[qf] = t.value; }, true); return; }
+  if (t.dataset.rf){ const rf = t.dataset.rf; if (mutRead(d=>{ d[rf] = t.value; }, true)) render(); return; }
   if (t.dataset.nf){ const nf = t.dataset.nf; mutNote(t.dataset.nid, d=>{ d[nf] = t.value; }, true); return; }
   if (f === "hl" && t.dataset.ctx && t.dataset.ctx !== "qt"){ mutNote(t.dataset.ctx.slice(5), d=>{ const h = d.hl.find(x=>x.id===t.dataset.id); if (h) h.memo = t.value; }, true); return; }
   if (f === "note") mutQT(d=>{ d.notes[t.dataset.k].t = t.value; }, true);
@@ -1275,7 +1469,7 @@ $("#bible-in").addEventListener("change", async e=>{
 function bibleBoot(){
   return bibleGet().then(raw=>{ if (!BIBLE && raw && (BIBLE = parseBible(raw))) bibleRaw = raw; }).catch(()=>{}).finally(()=>{
     if (bibleState === "ready" && !BIBLE) return;
-    bibleState = BIBLE ? "ready" : "none"; bibleLabel(); if (S.tab === "qt" || S.tab === "sermon" || S.tab === "edu") render();
+    bibleState = BIBLE ? "ready" : "none"; bibleLabel(); if (S.tab === "qt" || S.tab === "read" || S.tab === "sermon" || S.tab === "edu") render();
     bibleSync();
   });
 }
@@ -1352,6 +1546,7 @@ sb.auth.onAuthStateChange((ev, s)=>{
 S.docs = Object.fromEntries(Object.entries(ls.get("jubasi-cache", {}) || {}).filter(([,d])=>d && d.kind !== "event"));
 S.plan = {...clone(PLAN), ...(ls.get("jubasi-plan", {}) || {})};
 for (const [id, d] of Object.entries(pending)) putRow(id, d);
+S.rdDraft = ls.get("gyeongoe-rd-draft", null);
 const h0 = (location.hash||"").slice(1); if (PANELS[h0]) S.tab = h0;
 setTab(S.tab);
 setSync(Object.keys(S.docs).length ? "저장된 기록 표시 중" : "불러오는 중…");
