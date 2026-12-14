@@ -754,7 +754,7 @@ function renderNotes(type){
           ${canFill ? `<button class="btn primary" data-act="note-fill" data-nid="${id}" style="align-self:flex-start">개역개정 ${esc(n.ref.trim())} 불러오기</button>`
             : refBad ? `<p class="muted small" style="margin:0">${parseRef(n.ref) ? "성경 파일에서 이 범위의 말씀을 찾지 못했어요. 장·절을 다시 확인해 주세요." : "본문 범위를 알아보지 못했어요. \"롬 8:28-39\", \"요한복음 3장 16절\"처럼 적어 주세요."}</p>`
             : !BIBLE && bibleState === "loading" ? `<p class="muted small" style="margin:0">성경 파일을 여는 중이에요…</p>`
-            : !BIBLE ? `<div class="bible-box"><p style="margin:0">이 기기에는 아직 성경 파일이 없어요. 한 번 불러오면 본문 범위만 적어도 말씀이 저절로 채워져요. 휴대폰 홈 화면 앱과 브라우저는 따로 보관하니, 쓰는 쪽에서 불러와 주세요.</p><label class="btn primary" for="bible-in" style="align-self:flex-start">성경 파일 불러오기</label></div>` : ""}
+            : !BIBLE ? `<div class="bible-box"><p style="margin:0">아직 성경 파일이 없어요. 아무 기기에서나 한 번 불러오면 서버에 보관돼서, 다른 기기도 로그인만 하면 본문 범위만 적어도 말씀이 저절로 채워져요.</p><label class="btn primary" for="bible-in" style="align-self:flex-start">성경 파일 불러오기</label></div>` : ""}
           <ol>
             ${e ? `<li><a href="${bg("NIV;KLB")}" target="_blank" rel="noopener">NIV·현대인의 성경으로 본문 열기 ↗</a></li>` : ""}
             <li>쓰시는 성경에서 본문을 복사해 붙여넣고 저장하면, 묵상처럼 구절에 색을 칠하고 메모를 달 수 있어요.</li>
@@ -842,7 +842,7 @@ function renderRead(){
       : `<p class="muted small" style="margin:14px 0 0">성경 파일에서 ${esc(rdRef(r.book, r.ch))}을 찾지 못했어요. <a href="${url}" target="_blank" rel="noopener">대한성서공회에서 열기 ↗</a></p>`)
     : bibleState === "loading" ? `<p class="muted small" style="margin:14px 0 0">성경 파일을 여는 중이에요…</p>`
     : `<div class="bible-box" style="margin-top:14px">
-        <p style="margin:0">이 기기에 성경 파일을 불러오면 고른 장의 말씀이 여기에 바로 떠요. 지금은 대한성서공회 사이트에서 읽을 수 있어요.</p>
+        <p style="margin:0">성경 파일을 한 번 불러오면 어느 기기에서든 고른 장의 말씀이 여기에 바로 떠요. 지금은 대한성서공회 사이트에서 읽을 수 있어요.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" href="${url}" target="_blank" rel="noopener">${esc(rdRef(r.book, r.ch))} 읽으러 가기 ↗</a><label class="btn" for="bible-in">성경 파일 불러오기</label></div>
       </div>`;
   const folded = r.done && !S.rdShow && BIBLE && text;
@@ -923,7 +923,7 @@ function renderQT(){
   const bibleBox = S.src !== "krv" ? "" :
     !BIBLE ? (bibleState === "loading" ? `<p class="muted small" style="margin:0">성경 파일을 여는 중이에요…</p>` : `
       <div class="bible-box">
-        <p style="margin:0">이 기기에는 아직 성경 파일이 없어요. 개역개정 텍스트 파일을 한 번 불러오면, 날마다 본문 범위에 맞는 말씀이 여기에 저절로 떠요. 파일은 이 기기에만 보관되고, 휴대폰 홈 화면 앱과 브라우저는 따로 보관해요.</p>
+        <p style="margin:0">아직 성경 파일이 없어요. 개역개정 텍스트 파일을 아무 기기에서나 한 번 불러오면 서버에 보관돼서, 어느 기기든 로그인만 하면 날마다 본문 범위에 맞는 말씀이 여기에 저절로 떠요.</p>
         <label class="btn primary" for="bible-in" style="align-self:flex-start">성경 파일 불러오기</label>
       </div>`) :
     r.ref && !bibleText(r.ref) ? `<p class="muted small" style="margin:0">「${esc(r.ref)}」 범위를 성경 파일에서 찾지 못했어요. 범위를 "시편 25:1-22"처럼 적었는지 확인해 주세요.</p>` : "";
