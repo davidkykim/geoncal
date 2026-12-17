@@ -286,7 +286,7 @@ textarea.field{resize:vertical;min-height:100px}
     <div><label class="lbl" for="ev-title">일정명</label><input class="field" id="ev-title" autocomplete="off" placeholder="예) 열역학 중간고사" enterkeyhint="done"></div>
     <div class="catgrp"><span class="lbl">분류</span>
       <small>개인</small><div class="catpick" id="ev-cat-life"></div>
-      <small>교회 · 주바시에도 같은 분류로 보여요</small><div class="catpick" id="ev-cat-church"></div>
+      <small>교회</small><div class="catpick" id="ev-cat-church"></div>
     </div>
     <label class="chk"><input type="checkbox" id="ev-allday"> 하루 종일</label>
     <div class="row2">
@@ -513,7 +513,7 @@ function evCard(e, date){
     <span style="min-width:0;display:flex;flex-direction:column;gap:2px"><span class="t">${esc(e.title)}</span>
       <span class="when">${whenText(e)}${e.place ? " · " + esc(e.place) : ""}</span>
       ${e.memo ? `<span class="memo-t">${esc(e.memo)}</span>` : ""}</span>
-    <span class="side"><span class="tag">${c.n}</span>${ro ? `<span class="from">비전탐험</span>` : c.g==="church" ? `<span class="from">주바시 공유</span>` : ""}${dday(e)}</span></button></div>`;
+    <span class="side"><span class="tag">${c.n}</span>${ro ? `<span class="from">비전탐험</span>` : ""}${dday(e)}</span></button></div>`;
 }
 const MAXL = 3;
 function weekSegs(ws, we){
