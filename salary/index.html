@@ -157,6 +157,11 @@
   .inp input:focus{outline:none; border-color:var(--accent);}
   .inp input.bad{border-color:var(--accent); color:var(--accent);}
   .inp em{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-style:normal; font-size:13px; color:var(--sub); pointer-events:none;}
+  .fld.ministry label{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .seg{display:inline-flex; background:var(--field); border-radius:9px; padding:2px;}
+  .seg button{font-size:12.5px; font-weight:600; color:var(--sub); padding:5px 10px; border-radius:7px;}
+  .seg button[aria-checked="true"]{background:var(--pad); color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .neg{color:var(--accent)!important;}
   .sum{display:flex; justify-content:space-between; padding:9px 0 0; font-size:12.5px; color:var(--sub);}
   .sum b{font-family:var(--num); font-weight:500; color:var(--ink);}
   .err{margin-top:16px; padding:11px 14px; border-radius:12px; background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:600;}
@@ -241,41 +246,55 @@
         <button class="save-top" id="saveTop" disabled>저장</button>
       </div>
       <h2>배분 설정</h2>
-      <p>비율과 금액을 고친 뒤 저장을 누르면 바로 계산에 반영됩니다.</p>
+      <p>금액과 비율을 고친 뒤 저장을 누르면 바로 계산에 반영됩니다.</p>
     </div>
     <form class="form" id="form" autocomplete="off" novalidate>
       <div class="group">
         <h3>① 헌금</h3>
         <div class="fld"><label for="r-tithe">십일조<i>세전 기준</i></label><div class="inp narrow"><input id="r-tithe" data-r="tithe" data-t="pct" inputmode="decimal"><em>%</em></div></div>
-        <div class="fld"><label for="r-ministry">사역지원비<i>세전 기준</i></label><div class="inp narrow"><input id="r-ministry" data-r="ministry" data-t="pct" inputmode="decimal"><em>%</em></div></div>
+        <div class="fld ministry">
+          <label>사역지<wbr>원비
+            <span class="seg" id="minSeg" role="radiogroup" aria-label="사역지원비 정하는 방식">
+              <button type="button" role="radio" data-m="pct">세전 %</button><button type="button" role="radio" data-m="amt">금액</button>
+            </span>
+          </label>
+          <div class="inp narrow" id="minPctBox"><input id="r-ministryPct" data-r="ministryPct" data-t="pct" inputmode="decimal" aria-label="사역지원비 세전 퍼센트"><em>%</em></div>
+          <div class="inp" id="minAmtBox"><input id="r-ministryAmt" data-r="ministryAmt" data-t="won" inputmode="numeric" aria-label="사역지원비 금액"><em>원</em></div>
+        </div>
         <div class="fld"><label for="r-sunday">주일헌금</label><div class="inp"><input id="r-sunday" data-r="sunday" data-t="won" inputmode="numeric"><em>원</em></div></div>
         <div class="fld"><label for="r-thanks">감사헌금</label><div class="inp"><input id="r-thanks" data-r="thanks" data-t="won" inputmode="numeric"><em>원</em></div></div>
         <div class="fld"><label for="r-mission">선교헌금</label><div class="inp"><input id="r-mission" data-r="mission" data-t="won" inputmode="numeric"><em>원</em></div></div>
       </div>
 
       <div class="group">
-        <h3>② 주택청약</h3>
-        <p class="gnote">헌금을 뗀 뒤 가장 먼저 떼는 고정 금액</p>
-        <div class="fld"><label for="r-chung">월 납입액</label><div class="inp"><input id="r-chung" data-r="chung" data-t="won" inputmode="numeric"><em>원</em></div></div>
+        <h3>② 저축</h3>
+        <div class="fld"><label for="r-chung">주택청약</label><div class="inp"><input id="r-chung" data-r="chung" data-t="won" inputmode="numeric"><em>원</em></div></div>
+        <div class="fld"><label for="r-saving">적금</label><div class="inp"><input id="r-saving" data-r="saving" data-t="won" inputmode="numeric"><em>원</em></div></div>
+        <div class="fld"><label for="r-savingEtc">그 밖의 저축</label><div class="inp"><input id="r-savingEtc" data-r="savingEtc" data-t="won" inputmode="numeric"><em>원</em></div></div>
+        <div class="sum"><span>저축 합계</span><b id="sum-save"></b></div>
       </div>
 
       <div class="group">
-        <h3>③~⑥ 남은 돈 비율</h3>
-        <p class="gnote">헌금과 청약을 뗀 나머지를 아래 비율로 나눕니다</p>
-        <div class="fld"><label for="w-emergency">비상금 적금<i id="p-emergency"></i></label><div class="inp narrow"><input id="w-emergency" data-w="w" data-k="emergency" inputmode="decimal"></div></div>
-        <div class="fld"><label for="w-etf">ETF 적립식<i id="p-etf"></i></label><div class="inp narrow"><input id="w-etf" data-w="w" data-k="etf" inputmode="decimal"></div></div>
-        <div class="fld"><label for="w-cash">현금성 · 파킹<i id="p-cash"></i></label><div class="inp narrow"><input id="w-cash" data-w="w" data-k="cash" inputmode="decimal"></div></div>
-        <div class="fld"><label for="w-fixed">고정지출 · 생활비<i id="p-fixed"></i></label><div class="inp narrow"><input id="w-fixed" data-w="w" data-k="fixed" inputmode="decimal"></div></div>
-        <div class="sum"><span>비율 합</span><b id="sum-w"></b></div>
-      </div>
-
-      <div class="group">
-        <h3>ETF 안에서 나누는 비율</h3>
+        <h3>③ 투자</h3>
+        <p class="gnote">월 투자액을 아래 비율대로 나눠 넣습니다</p>
+        <div class="fld"><label for="r-invest">월 투자액</label><div class="inp"><input id="r-invest" data-r="invest" data-t="won" inputmode="numeric"><em>원</em></div></div>
         <div class="fld"><label for="e-sp500">미국 S&amp;P500<i id="p-sp500"></i></label><div class="inp narrow"><input id="e-sp500" data-w="e" data-k="sp500" inputmode="decimal"></div></div>
         <div class="fld"><label for="e-nasdaq">미국 나스닥100<i id="p-nasdaq"></i></label><div class="inp narrow"><input id="e-nasdaq" data-w="e" data-k="nasdaq" inputmode="decimal"></div></div>
         <div class="fld"><label for="e-bond">미국채 10년<i id="p-bond"></i></label><div class="inp narrow"><input id="e-bond" data-w="e" data-k="bond" inputmode="decimal"></div></div>
         <div class="fld"><label for="e-theme">휴머노이드 · AI 테마<i id="p-theme"></i></label><div class="inp narrow"><input id="e-theme" data-w="e" data-k="theme" inputmode="decimal"></div></div>
         <div class="sum"><span>비율 합</span><b id="sum-e"></b></div>
+      </div>
+
+      <div class="group">
+        <h3>④ 주거비</h3>
+        <div class="fld"><label for="r-rent">월세</label><div class="inp"><input id="r-rent" data-r="rent" data-t="won" inputmode="numeric"><em>원</em></div></div>
+        <div class="fld"><label for="r-mgmt">관리비</label><div class="inp"><input id="r-mgmt" data-r="mgmt" data-t="won" inputmode="numeric"><em>원</em></div></div>
+        <div class="sum"><span>주거비 합계</span><b id="sum-house"></b></div>
+      </div>
+
+      <div class="group">
+        <h3>⑤ 생활비</h3>
+        <p class="gnote">실수령액에서 ①~④를 모두 뺀 나머지가 생활비가 됩니다. 따로 정할 값은 없습니다.</p>
       </div>
 
       <div class="err" id="err" hidden></div>
@@ -295,10 +314,14 @@
   var KEY = 'salaryCalc';      // 마지막으로 넣은 금액 (이 기기에만 저장)
   var RKEY = 'salaryRules';    // 배분 설정 (이 기기에만 저장)
   var DEFAULT = {
-    tithe:10, ministry:10, sunday:50000, thanks:50000, mission:50000, chung:250000,
-    w:{emergency:35, etf:45, cash:5, fixed:200},
-    e:{sp500:25, nasdaq:10, bond:5, theme:5}
+    tithe:10,
+    minMode:'pct', ministryPct:10, ministryAmt:450000,   // 사역지원비: 세전 % 또는 정한 금액
+    sunday:50000, thanks:50000, mission:50000,
+    chung:250000, saving:300000, savingEtc:100000,        // 저축
+    invest:500000, e:{sp500:25, nasdaq:10, bond:5, theme:5}, // 투자액과 나누는 비율
+    rent:400000, mgmt:100000                                // 주거비
   };
+  var AMT_KEYS = ['tithe','ministryPct','ministryAmt','sunday','thanks','mission','chung','saving','savingEtc','invest','rent','mgmt'];
   var OPS = '+-*/';
   var SYM = {'+':'+','-':'−','*':'×','/':'÷'};
   var NAME = {g:'세전 (월급+성과금)', n:'세후 (실수령)'};
@@ -318,8 +341,10 @@
     try{
       var s = JSON.parse(localStorage.getItem(RKEY)||'null');
       if(s){
-        ['tithe','ministry','sunday','thanks','mission','chung'].forEach(function(k){ if(typeof s[k]==='number' && s[k]>=0) r[k]=s[k]; });
-        ['w','e'].forEach(function(g){ if(s[g]) for(var k in r[g]) if(typeof s[g][k]==='number' && s[g][k]>=0) r[g][k]=s[g][k]; });
+        if(typeof s.ministry==='number' && s.ministryPct==null) s.ministryPct = s.ministry;  // 예전 설정(사역지원비 %)
+        AMT_KEYS.forEach(function(k){ if(typeof s[k]==='number' && s[k]>=0) r[k]=s[k]; });
+        if(s.minMode==='amt') r.minMode = 'amt';
+        if(s.e) for(var k in r.e) if(typeof s.e[k]==='number' && s.e[k]>=0) r.e[k]=s.e[k];
       }
     }catch(e){}
     return r;
@@ -411,17 +436,16 @@
     return out;
   }
   function calc(G, N){
-    var tithe = Math.round(G*R.tithe/100), ministry = Math.round(G*R.ministry/100);
+    var tithe = Math.round(G*R.tithe/100);
+    var ministry = R.minMode==='amt' ? R.ministryAmt : Math.round(G*R.ministryPct/100);
     var gifts = R.sunday + R.thanks + R.mission;
     var giving = tithe + ministry + gifts;
-    var remaining = N - giving, negative = remaining < 0;
-    if(negative) remaining = 0;
-    var chung = Math.min(R.chung, remaining);
-    var rest = remaining - chung;
-    var cats = splitRounded(rest, R.w, 'fixed');
-    cats.chungyak = chung;
-    var etf = splitRounded(cats.etf, R.e, 'sp500');
-    return {giving:giving, tithe:tithe, ministry:ministry, gifts:gifts, remaining:remaining, rest:rest, cats:cats, etf:etf, negative:negative};
+    var saving = R.chung + R.saving + R.savingEtc;
+    var invest = R.invest;
+    var etf = splitRounded(invest, R.e, 'sp500');
+    var house = R.rent + R.mgmt;
+    var living = N - giving - saving - invest - house;   // 모자라면 음수
+    return {giving:giving, tithe:tithe, ministry:ministry, gifts:gifts, saving:saving, invest:invest, etf:etf, house:house, living:living};
   }
 
   var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
@@ -440,52 +464,65 @@
 
   function renderResult(){
     var G = val('g'), N = val('n'), r = calc(G,N);
-    var col = {give:css('--c1'), chung:css('--c2'), fixed:css('--c3'), emg:css('--c4'), etf:css('--c5'), cash:css('--c6')};
-    var W = sumOf(R.w), E = sumOf(R.e);
+    var col = {give:css('--c1'), save:css('--c2'), inv:css('--c3'), house:css('--c4'), live:css('--c5')};
+    var E = sumOf(R.e);
     $('rlabel').textContent = '세전 ' + fmt(G) + ' · 실수령';
     $('rtotal').textContent = fmt(N);
     fit($('rtotal'), 46);
 
     var w = $('warn');
-    if(r.negative){ w.hidden=false; w.textContent='헌금('+fmt(r.giving)+'원)이 실수령액보다 큽니다. 세전·세후 금액을 확인해 주세요.'; }
-    else if(r.remaining < R.chung && N>0){ w.hidden=false; w.textContent='헌금을 뗀 남은 돈이 주택청약 '+man(R.chung)+'보다 적습니다. 금액을 확인해 주세요.'; }
+    if(r.living < 0){ w.hidden=false; w.textContent='정해 둔 금액이 실수령액보다 '+fmt(-r.living)+'원 많습니다. 저축·투자·주거비를 확인해 주세요.'; }
     else w.hidden = true;
 
-    var segs = [[r.giving,col.give],[r.cats.chungyak,col.chung],[r.cats.fixed,col.fixed],[r.cats.emergency,col.emg],[r.cats.etf,col.etf],[r.cats.cash,col.cash]];
+    var segs = [[r.giving,col.give],[r.saving,col.save],[r.invest,col.inv],[r.house,col.house],[Math.max(0,r.living),col.live]];
     $('bar').innerHTML = segs.map(function(x){ return '<span style="width:'+(N>0?Math.min(100,x[0]/N*100):0)+'%;background:'+x[1]+'"></span>'; }).join('');
 
-    function share(k){ return numStr(R.w[k])+'/'+numStr(W); }
-    function restHow(k, label){
-      return how('헌금과 청약을 뗀 남은 돈 <b>'+fmt(r.rest)+'원</b> × '+label+' 비율 <b>'+share(k)+'</b>');
-    }
-    var giveSub = '세전 '+numStr(R.tithe+R.ministry)+'% + '+man(r.gifts);
+    var minLabel = R.minMode==='amt' ? '사역지원비 (정한 금액)' : '사역지원비 (세전 '+numStr(R.ministryPct)+'%)';
+    var giveSub = R.minMode==='amt'
+      ? '세전 '+numStr(R.tithe)+'% + '+man(R.ministryAmt + r.gifts)
+      : '세전 '+numStr(R.tithe+R.ministryPct)+'% + '+man(r.gifts);
+    var giveHow = R.minMode==='amt'
+      ? '십일조는 <b>세전의 '+numStr(R.tithe)+'%</b>, 사역지원비와 주일·감사·선교헌금은 정해 둔 금액을 그대로 냅니다.'
+      : '십일조와 사역지원비는 <b>세전의 '+numStr(R.tithe)+'%·'+numStr(R.ministryPct)+'%</b>, 주일·감사·선교헌금은 정해 둔 금액을 그대로 냅니다.';
+    var livingStr = r.living < 0 ? '−'+fmt(-r.living) : fmt(r.living);
+
     var html = ''
       + item('1', col.give, '그의 나라를 위해', giveSub, r.giving, N,
-          how('십일조와 사역지원비는 <b>세전의 '+numStr(R.tithe)+'%·'+numStr(R.ministry)+'%</b>, 주일·감사·선교헌금은 정해 둔 금액을 그대로 냅니다.')
+          how(giveHow)
           + ln('십일조 (세전 '+numStr(R.tithe)+'%)', fmt(r.tithe)) + ln('주일헌금', fmt(R.sunday)) + ln('감사헌금', fmt(R.thanks))
-          + ln('선교헌금', fmt(R.mission)) + ln('사역지원비 (세전 '+numStr(R.ministry)+'%)', fmt(r.ministry)))
-      + item('2', col.chung, '주택청약종합저축', '월 '+man(R.chung)+' 고정', r.cats.chungyak, N,
-          how('헌금을 뗀 뒤 <b>가장 먼저</b> 떼는 고정 금액입니다. 남은 돈이 '+man(R.chung)+'보다 적으면 남은 만큼만 넣습니다.')
-          + ln('헌금을 뗀 남은 돈', fmt(r.remaining)) + ln('청약 납입', fmt(r.cats.chungyak)))
-      + item('3', col.emg, '비상금 적금', '남은 돈의 '+pct(R.w.emergency, W), r.cats.emergency, N, restHow('emergency','비상금'))
-      + item('4', col.etf, 'ETF 적립식', '중개형 ISA · 남은 돈의 '+pct(R.w.etf, W), r.cats.etf, N,
-          restHow('etf','ETF') + how('ETF 안에서는 <b>S&amp;P500 '+numStr(R.e.sp500)+' · 나스닥100 '+numStr(R.e.nasdaq)+' · 미국채 '+numStr(R.e.bond)+' · 테마 '+numStr(R.e.theme)+'</b> 비율로 나눕니다.')
+          + ln('선교헌금', fmt(R.mission)) + ln(minLabel, fmt(r.ministry)))
+      + item('2', col.save, '저축', '청약 · 적금 · 그 밖의 저축', r.saving, N,
+          how('매달 정해 둔 금액을 그대로 저축합니다.')
+          + ln('주택청약종합저축', fmt(R.chung)) + ln('적금', fmt(R.saving)) + ln('그 밖의 저축', fmt(R.savingEtc)))
+      + item('3', col.inv, '투자 · ETF 적립식', '중개형 ISA · 월 '+man(R.invest), r.invest, N,
+          how('월 투자액 <b>'+fmt(R.invest)+'원</b>을 <b>S&amp;P500 '+numStr(R.e.sp500)+' · 나스닥100 '+numStr(R.e.nasdaq)+' · 미국채 '+numStr(R.e.bond)+' · 테마 '+numStr(R.e.theme)+'</b> 비율로 나눕니다.')
           + ln('미국 S&amp;P500 ('+pct(R.e.sp500,E)+')', fmt(r.etf.sp500)) + ln('미국 나스닥100 ('+pct(R.e.nasdaq,E)+')', fmt(r.etf.nasdaq))
           + ln('미국채 10년 ('+pct(R.e.bond,E)+')', fmt(r.etf.bond)) + ln('휴머노이드 · AI 테마 ('+pct(R.e.theme,E)+')', fmt(r.etf.theme)))
-      + item('5', col.cash, '현금성 · 파킹', '남은 돈의 '+pct(R.w.cash, W), r.cats.cash, N, restHow('cash','현금'))
-      + item('6', col.fixed, '고정지출 · 생활비', '남은 돈의 '+pct(R.w.fixed, W), r.cats.fixed, N,
-          restHow('fixed','고정지출') + how('나머지 항목을 원 단위로 반올림하면서 생긴 몇 원 차이는 이 항목에서 맞춥니다.'));
+      + item('4', col.house, '주거비', '월세 + 관리비', r.house, N,
+          ln('월세', fmt(R.rent)) + ln('관리비', fmt(R.mgmt)))
+      + item('5', col.live, '생활비', '①~④를 빼고 남은 돈', r.living, N,
+          how('실수령액에서 헌금·저축·투자·주거비를 모두 뺀 나머지입니다.')
+          + ln('실수령액', fmt(N)) + ln('− 헌금', fmt(r.giving)) + ln('− 저축', fmt(r.saving))
+          + ln('− 투자', fmt(r.invest)) + ln('− 주거비', fmt(r.house)) + ln('= 생활비', livingStr));
     $('list').innerHTML = html;
+    if(r.living < 0){ var lb = $('list').querySelector('.item:last-child .amt b'); lb.textContent = livingStr; lb.classList.add('neg'); }
   }
 
   // ── 배분 설정 화면 ──
   var form = $('form'), dirty = false;
+  var formMode = 'pct';
+  function setMode(m){
+    formMode = m;
+    $('minSeg').querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-checked', b.dataset.m===m); });
+    $('minPctBox').hidden = m!=='pct'; $('minAmtBox').hidden = m!=='amt';
+  }
   function fillForm(r){
     form.querySelectorAll('input').forEach(function(i){
       var v = i.dataset.w ? r[i.dataset.w][i.dataset.k] : r[i.dataset.r];
       i.value = i.dataset.t==='won' ? fmt(v) : numStr(v).replace(/,/g,'');
       i.classList.remove('bad');
     });
+    setMode(r.minMode);
     updateShares();
   }
   function readNum(i){
@@ -495,6 +532,7 @@
   }
   function readForm(){
     var r = clone(DEFAULT), ok = true;
+    r.minMode = formMode;
     form.querySelectorAll('input').forEach(function(i){
       var v = readNum(i);
       var bad = isNaN(v) || v<0 || (i.dataset.t==='pct' && v>100) || (i.dataset.t==='won' && v!==Math.floor(v));
@@ -505,19 +543,24 @@
     return {r:r, ok:ok};
   }
   function updateShares(){
-    var x = readForm().r, W = sumOf(x.w), E = sumOf(x.e);
-    for(var k in x.w) $('p-'+k).textContent = '남은 돈의 '+pct(x.w[k], W);
-    for(var j in x.e) $('p-'+j).textContent = 'ETF의 '+pct(x.e[j], E);
-    $('sum-w').textContent = numStr(W); $('sum-e').textContent = numStr(E);
+    var x = readForm().r, E = sumOf(x.e);
+    var parts = splitRounded(x.invest||0, x.e, 'sp500');
+    for(var j in x.e) $('p-'+j).textContent = pct(x.e[j], E)+' · '+fmt(parts[j]||0)+'원';
+    $('sum-e').textContent = numStr(E);
+    $('sum-save').textContent = fmt((x.chung||0)+(x.saving||0)+(x.savingEtc||0))+'원';
+    $('sum-house').textContent = fmt((x.rent||0)+(x.mgmt||0))+'원';
   }
   function validate(){
     var x = readForm(), msg = '';
     if(!x.ok) msg = '빈칸이나 잘못된 숫자가 있습니다. 빨간 칸을 확인해 주세요.';
-    else if(sumOf(x.r.w) <= 0) msg = '남은 돈 비율의 합이 0보다 커야 합니다.';
-    else if(sumOf(x.r.e) <= 0) msg = 'ETF 안의 비율 합이 0보다 커야 합니다.';
+    else if(sumOf(x.r.e) <= 0) msg = '투자 비율의 합이 0보다 커야 합니다.';
     $('err').hidden = !msg; $('err').textContent = msg;
     return msg ? null : x.r;
   }
+  $('minSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b || b.dataset.m===formMode) return;
+    setMode(b.dataset.m); updateShares(); setDirty(true);
+  });
   function setDirty(on){
     dirty = on;
     $('saveBtn').disabled = !on; $('saveTop').disabled = !on;
