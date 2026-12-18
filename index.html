@@ -35,7 +35,7 @@
   --p1:#FBDDEC; --p2:#FCEFBC; --p3:#D8ECFB; --p4:#DAF2CA; --p5:#E7E3FC;
   --hot:#E0457B;
   --c-mission:#1C8A79; --c-worship:#4B5BD8; --c-serve:#C98414; --c-edu:#4E9A28; --c-family:#C2476B;
-  --c-school:#7C5BD0; --c-job:#D9463A; --c-meet:#A06A44; --c-kin:#2A8AA8; --c-life:#5E6E86; --c-fellow:#B9459F; --c-etc:#857A2E;
+  --c-school:#7C5BD0; --c-job:#D9463A; --c-samsung:#1428A0; --c-meet:#A06A44; --c-kin:#2A8AA8; --c-life:#5E6E86; --c-fellow:#B9459F; --c-etc:#857A2E;
   --danger:#D02F45; --sun:#E0505A; --sat:#4C6FD8;
   --f-display:"Dancing Peoples","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --f-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -50,7 +50,7 @@
   --p1:#3E2536; --p2:#3B3420; --p3:#1F3243; --p4:#233823; --p5:#2D2A48;
   --hot:#FF8DB4;
   --c-mission:#49BAA9; --c-worship:#8A99EE; --c-serve:#E3A647; --c-edu:#84C15A; --c-family:#DE7D9E;
-  --c-school:#B39AE8; --c-job:#F08A7E; --c-meet:#D3A07E; --c-kin:#6EC2DD; --c-life:#A3B1BE; --c-fellow:#E08BD0; --c-etc:#C8BB72;
+  --c-school:#B39AE8; --c-job:#F08A7E; --c-samsung:#5B7BF5; --c-meet:#D3A07E; --c-kin:#6EC2DD; --c-life:#A3B1BE; --c-fellow:#E08BD0; --c-etc:#C8BB72;
   --danger:#FF7A8A; --sun:#FF8A8A; --sat:#8EA8FF;
   --shadow:0 1px 2px rgb(0 0 0 / .3),0 10px 28px rgb(0 0 0 / .28);
   color-scheme:dark;
@@ -371,10 +371,10 @@ const SB_URL = "https://hqkevnklspswfcsroxxp.supabase.co";
 const SB_KEY = "sb_publishable_h_GHfbrdW7T2K968k-VVHA_rRGtjDna";
 
 const CATS = [
-  {k:"school",n:"학교",g:"life"},{k:"job",n:"취업",g:"life"},{k:"meet",n:"약속",g:"life"},{k:"kin",n:"가족",g:"life"},{k:"life",n:"개인",g:"life"},{k:"etc",n:"기타",g:"life"},
+  {k:"school",n:"학교",g:"life"},{k:"job",n:"취업",g:"life"},{k:"samsung",n:"삼성",g:"life"},{k:"meet",n:"약속",g:"life"},{k:"kin",n:"가족",g:"life"},{k:"life",n:"개인",g:"life"},{k:"etc",n:"기타",g:"life"},
   {k:"mission",n:"선교",g:"church"},{k:"worship",n:"예배",g:"church"},{k:"serve",n:"섬김",g:"church"},{k:"edu",n:"교육",g:"church"},{k:"family",n:"경조사",g:"church"},{k:"fellow",n:"교제",g:"church"}
 ];
-const catOf = k => CATS.find(c=>c.k===k) || CATS[4];
+const catOf = k => CATS.find(c=>c.k===k) || CATS.find(c=>c.k==="life");
 const WD = ["일","월","화","수","목","금","토"];
 /* 관공서 공휴일 · 대체공휴일 · 선거일 (우주항공청 월력요항 기준) */
 const HOL = {
