@@ -238,6 +238,17 @@ textarea.field{resize:vertical;min-height:100px}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:4px;background:var(--sunk);border-radius:999px}
 .seg3 button{border:0;background:transparent;padding:8px 0;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
 .seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgb(0 0 0 / .1)}
+/* 반복 */
+.repbox{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--sunk) 55%,transparent)}
+.wdpick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wdpick button{border:0;height:38px;border-radius:12px;background:var(--surface);font-weight:600;font-size:14px;color:var(--muted)}
+.wdpick button.su{color:var(--sun)} .wdpick button.sa{color:var(--sat)}
+.wdpick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.cntrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
+.cntrow .field{width:96px}
+.delopts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--danger) 7%,var(--surface))}
+.delopts .small{width:100%}
+.ev .rep{font-size:12.5px;color:var(--muted)}
 
 /* 로그인 */
 #login{min-height:80dvh;display:grid;place-items:center}
@@ -295,9 +306,31 @@ textarea.field{resize:vertical;min-height:100px}
       <div><label class="lbl" for="ev-ed">종료일</label><input class="field" type="date" id="ev-ed"></div>
       <div class="tfield"><label class="lbl" for="ev-et">종료 시간</label><input class="field" type="time" id="ev-et"></div>
     </div>
+    <div><span class="lbl">반복</span>
+      <div class="seg3" id="ev-rep" role="group" aria-label="반복">
+        <button type="button" data-rep="0">안 함</button><button type="button" data-rep="1">매주</button><button type="button" data-rep="2">격주</button>
+      </div>
+    </div>
+    <div class="repbox" id="ev-repbox" hidden>
+      <div><span class="lbl">요일</span><div class="wdpick" id="ev-wd" role="group" aria-label="반복 요일"></div></div>
+      <div><span class="lbl">반복 종료</span>
+        <div class="seg3" id="ev-endm" role="group" aria-label="반복 종료">
+          <button type="button" data-endm="none">계속</button><button type="button" data-endm="until">날짜</button><button type="button" data-endm="count">횟수</button>
+        </div>
+        <input class="field" type="date" id="ev-until" aria-label="반복 종료일" style="margin-top:8px" hidden>
+        <div class="cntrow" id="ev-cntrow" hidden><input class="field" type="number" id="ev-count" min="1" max="500" inputmode="numeric" aria-label="반복 횟수"><span>번 하고 끝내기</span></div>
+      </div>
+      <p class="small muted" id="ev-repnote" style="margin:0" hidden>여기서 고치면 모든 회차에 적용돼요. 한 날만 빼거나 중간에 끝내려면 아래 삭제를 누르세요.</p>
+    </div>
     <div><label class="lbl" for="ev-place">장소</label><input class="field" id="ev-place" autocomplete="off"></div>
     <div><label class="lbl" for="ev-memo">기타 메모</label><textarea class="field" id="ev-memo"></textarea></div>
     <p class="err" id="ev-err" hidden></p>
+    <div class="delopts" id="ev-delopts" hidden>
+      <span class="small muted" id="ev-delhint">반복 일정을 어떻게 지울까요?</span>
+      <button type="button" class="btn danger" data-delm="one">이 날만 삭제</button>
+      <button type="button" class="btn danger" data-delm="after">이 날부터 반복 종료</button>
+      <button type="button" class="btn danger" data-delm="all">모든 회차 삭제</button>
+    </div>
     <div class="dlg-actions">
       <button type="button" class="btn danger left" id="ev-del" hidden>삭제</button>
       <button type="button" class="btn" id="ev-cancel">취소</button>
@@ -488,7 +521,43 @@ const ddays = () => { const t = todayStr(); return Object.entries(S.docs)
 /* 전체 보기에서는 트래커에서 온 취업 일정 중 접수 시작·마감·발표(s0~s2)를 숨기고 시험·면접(s3)만 남긴다. 취업 탭에는 모두 보인다. */
 const minorJob = e => e.src==="vision" && e.cat==="job" && !/-s3$/.test(e.id);
 const sortKey = e => (e.start||"") + (e.allDay ? "00:00" : (e.startTime||"99:99"));
-function evOn(date){ return events().filter(e=>e.start<=date && (e.end||e.start)>=date).sort((a,b)=>(a.allDay?0:1)-(b.allDay?0:1) || (a.startTime||"").localeCompare(b.startTime||"")); }
+/* ---------- 반복 ----------
+   e.repeat = {freq:"weekly", interval:1(매주)|2(격주), days:[0~6, 일=0], until?:"YYYY-MM-DD", count?:N, skip?:[뺀 날짜]}
+   문서는 하나만 저장하고, 화면에 그릴 때 기간 안의 회차를 펼친다. 회차에는 od(그 회차 날짜)가 붙는다.
+   격주는 시작일이 든 주(일요일 시작)를 기준으로 센다. count는 뺀 날(skip)도 한 번으로 친다. */
+const isRep = e => !!(e && e.repeat && e.repeat.freq==="weekly");
+const repDays = e => { const r = e.repeat; return (r && Array.isArray(r.days) && r.days.length ? [...new Set(r.days.map(Number))] : [parseD(e.start).getDay()]).sort((a,b)=>a-b); };
+function expand(e, from, to){
+  const end0 = e.end||e.start;
+  if (!isRep(e)) return (end0>=from && e.start<=to) ? [e] : [];
+  const r = e.repeat, dur = diffDays(e.start, end0), step = 7 * Math.max(1, Number(r.interval)||1);
+  const days = repDays(e), skip = new Set(r.skip||[]);
+  const lo = addDays(from, -dur), hi = r.until && r.until < to ? r.until : to;
+  let w = addDays(e.start, -parseD(e.start).getDay());
+  if (!r.count && lo > w) w = addDays(w, Math.floor(diffDays(w, lo)/step)*step);
+  const out = []; let n = 0;
+  for (; w <= hi; w = addDays(w, step)){
+    for (const d of days){
+      const s = addDays(w, d);
+      if (s < e.start) continue;
+      if (s > hi) return out;
+      if (r.count && ++n > r.count) return out;
+      if (s >= lo && !skip.has(s)) out.push({...e, start:s, end:addDays(s, dur), od:s});
+    }
+  }
+  return out;
+}
+/* 끝이 정해진 반복에 남은 회차가 하나라도 있는지 */
+const hasAny = e => !isRep(e) || (!e.repeat.until && !e.repeat.count) || expand(e, e.start, e.repeat.until || "9999-12-31").length > 0;
+function repText(e){
+  if (!isRep(e)) return "";
+  const r = e.repeat, ds = repDays(e);
+  const wd = ds.length===7 ? "매일" : ds.join()==="1,2,3,4,5" ? "평일" : ds.map(d=>WD[d]).join("·");
+  const endT = r.until ? ` · ${mdw(r.until).split(" ")[0]}까지` : r.count ? ` · ${r.count}번` : "";
+  return `${Number(r.interval)===2?"격주":"매주"} ${wd}${endT}`;
+}
+const occ = (from, to) => events().flatMap(e=>expand(e, from, to));
+function evOn(date){ return occ(date, date).sort((a,b)=>(a.allDay?0:1)-(b.allDay?0:1) || (a.startTime||"").localeCompare(b.startTime||"")); }
 function whenText(e){
   const sd = shortDate(e.start), ed = shortDate(e.end||e.start);
   if (e.allDay) return e.start===(e.end||e.start) ? `${sd} 종일` : `${sd} – ${ed}`;
@@ -509,15 +578,16 @@ function tlTime(e, date){
 }
 function evCard(e, date){
   const c = catOf(e.cat), ro = e.src==="vision";
-  return `<div class="tl-row"><span class="tl-time">${tlTime(e, date)}</span><button class="ev ${ro?"ro":""}" data-ev="${esc(e.id)}" style="--c:${cv(c.k)}">
+  return `<div class="tl-row"><span class="tl-time">${tlTime(e, date)}</span><button class="ev ${ro?"ro":""}" data-ev="${esc(e.id)}" data-od="${e.od||""}" style="--c:${cv(c.k)}">
     <span style="min-width:0;display:flex;flex-direction:column;gap:2px"><span class="t">${esc(e.title)}</span>
       <span class="when">${whenText(e)}${e.place ? " · " + esc(e.place) : ""}</span>
+      ${isRep(e) ? `<span class="rep">↻ ${repText(e)}</span>` : ""}
       ${e.memo ? `<span class="memo-t">${esc(e.memo)}</span>` : ""}</span>
     <span class="side"><span class="tag">${c.n}</span>${ro ? `<span class="from">비전탐험</span>` : ""}${dday(e)}</span></button></div>`;
 }
 const MAXL = 3;
 function weekSegs(ws, we){
-  const segs = events().filter(e=>e.start<=we && (e.end||e.start)>=ws).map(e=>{
+  const segs = occ(ws, we).map(e=>{
     const end = e.end||e.start;
     return {e, a:diffDays(ws, e.start<ws?ws:e.start), b:diffDays(ws, end>we?we:end), cl:e.start<ws, cr:end>we};
   }).sort((x,y)=> x.a-y.a || (y.b-y.a)-(x.b-x.a) || (x.e.allDay?0:1)-(y.e.allDay?0:1) || (x.e.startTime||"").localeCompare(y.e.startTime||"") || (x.e.title||"").localeCompare(y.e.title||""));
@@ -555,15 +625,15 @@ function render(){
   const byStart = (a,b)=>sortKey(a).localeCompare(sortKey(b));
   /* 이번 주: 오늘이 든 주의 월요일~일요일 */
   const wkS = addDays(t, -((parseD(t).getDay()+6)%7)), wkE = addDays(wkS, 6);
-  const wkEvs = events().filter(e=>(e.end||e.start)>=wkS && e.start<=wkE).sort(byStart);
+  const wkEvs = occ(wkS, wkE).sort(byStart);
   const horizon = addDays(t, 13);
-  const up = events().filter(e=>(e.end||e.start)>=t && e.start<=horizon).sort(byStart).slice(0,12);
+  const up = occ(t, horizon).sort(byStart).slice(0,12);
   const upRow = (e, s)=>{
     const n = diffDays(t, s), past = (e.end||e.start) < t;
     const head = n===0?"오늘":n===1?"내일":n===-1?"어제":mdw(s).split(" ")[0];
     const sub = (n>=-1 && n<=1) ? mdw(s).split(" ")[0] : WD[parseD(s).getDay()]+"요일";
-    return `<button class="up-row ${past?"past":""} ${n===0?"now":""}" data-ev="${esc(e.id)}" style="--c:${cv(e.cat)}"><span class="d"><b>${head}</b>${sub}</span><span class="dot"></span>
-      <span class="t">${esc(e.title)}<small>${e.allDay?"종일":esc(e.startTime||"")}${e.place?" · "+esc(e.place):""}</small></span>${dday(e)}</button>`;
+    return `<button class="up-row ${past?"past":""} ${n===0?"now":""}" data-ev="${esc(e.id)}" data-od="${e.od||""}" style="--c:${cv(e.cat)}"><span class="d"><b>${head}</b>${sub}</span><span class="dot"></span>
+      <span class="t">${esc(e.title)}<small>${isRep(e)?"↻ ":""}${e.allDay?"종일":esc(e.startTime||"")}${e.place?" · "+esc(e.place):""}</small></span>${dday(e)}</button>`;
   };
   const dds = ddays();
   const loading = !(S.ready || Object.keys(S.docs).length > 0);
@@ -636,7 +706,7 @@ $("#main").addEventListener("click", e=>{
     else if (a.dataset.act==="dd-new") openDd(null);
     return;
   }
-  const ev = e.target.closest("[data-ev]"); if (ev){ openAny(ev.dataset.ev); return; }
+  const ev = e.target.closest("[data-ev]"); if (ev){ openAny(ev.dataset.ev, ev.dataset.od); return; }
   const dd = e.target.closest("[data-dd]"); if (dd){ openDd(dd.dataset.dd); return; }
   const day = e.target.closest("[data-day]"); if (day){ S.calSel = day.dataset.day; const d = parseD(S.calSel); if (d.getMonth()!==S.calM){ S.calY = d.getFullYear(); S.calM = d.getMonth(); } render(); }
 });
@@ -673,7 +743,22 @@ function paintCat(){
     .map(c=>`<button type="button" data-evcat="${c.k}" style="--c:${cv(c.k)}" aria-pressed="${c.k===evCat}">${c.n}</button>`).join("");
 }
 function syncAllDay(){ const a = $("#ev-allday").checked; document.querySelectorAll(".tfield").forEach(x=>x.hidden=a); }
-function openAny(id){ const d = S.docs[id]; if (!d) return; if (d.src==="vision") openRo(id); else openEv(id); }
+function openAny(id, od){ const d = S.docs[id]; if (!d) return; if (d.src==="vision") openRo(id); else openEv(id, null, od); }
+/* 반복 입력: evRep 0 안 함 · 1 매주 · 2 격주 */
+let evRep = 0, evDays = new Set(), evEndM = "none", evOd = null, lastSd = "";
+function paintRep(){
+  document.querySelectorAll("#ev-rep button").forEach(b=>b.setAttribute("aria-pressed", Number(b.dataset.rep)===evRep));
+  $("#ev-repbox").hidden = !evRep;
+  $("#ev-wd").innerHTML = WD.map((w,i)=>`<button type="button" data-wd="${i}" class="${i===0?"su":i===6?"sa":""}" aria-pressed="${evDays.has(i)}">${w}</button>`).join("");
+  document.querySelectorAll("#ev-endm button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.endm===evEndM));
+  $("#ev-until").hidden = evEndM!=="until"; $("#ev-cntrow").hidden = evEndM!=="count";
+  $("#ev-repnote").hidden = !(evEditing && isRep(S.docs[evEditing]));
+}
+$("#ev-rep").addEventListener("click", e=>{ const b = e.target.closest("[data-rep]"); if (!b) return;
+  evRep = Number(b.dataset.rep); if (evRep && !evDays.size) evDays.add(parseD($("#ev-sd").value || todayStr()).getDay()); paintRep(); });
+$("#ev-wd").addEventListener("click", e=>{ const b = e.target.closest("[data-wd]"); if (!b) return;
+  const i = Number(b.dataset.wd); evDays.has(i) ? evDays.delete(i) : evDays.add(i); paintRep(); });
+$("#ev-endm").addEventListener("click", e=>{ const b = e.target.closest("[data-endm]"); if (!b) return; evEndM = b.dataset.endm; paintRep(); });
 function openRo(id){
   const e = S.docs[id];
   $("#ro-h").textContent = e.title;
@@ -682,8 +767,13 @@ function openRo(id){
   rodlg.showModal();
 }
 $("#ro-close").addEventListener("click", ()=>{ rodlg.close(); render(); });
-function openEv(id, date){
+function openEv(id, date, od){
   evEditing = id || null; const e = id ? S.docs[id] : null; const d = date || S.calSel || todayStr();
+  evOd = od || null; const sd = e?.start || d, r = isRep(e) ? e.repeat : null;
+  evRep = r ? (Number(r.interval)===2 ? 2 : 1) : 0; evDays = new Set(r ? repDays(e) : [parseD(sd).getDay()]);
+  evEndM = r?.until ? "until" : r?.count ? "count" : "none"; lastSd = sd;
+  $("#ev-until").value = r?.until || addDays(sd, 7*12); $("#ev-count").value = r?.count || 10;
+  $("#ev-delopts").hidden = true;
   $("#ev-h").textContent = e ? "일정 수정" : "일정 추가";
   $("#ev-title").value = e?.title || ""; evCat = e?.cat || (F==="church" ? "worship" : "life"); paintCat();
   $("#ev-allday").checked = !!e?.allDay;
@@ -691,20 +781,53 @@ function openEv(id, date){
   $("#ev-st").value = e?.startTime || "10:00"; $("#ev-et").value = e?.endTime || "12:00";
   $("#ev-place").value = e?.place || ""; $("#ev-memo").value = e?.memo || "";
   $("#ev-err").hidden = true; const del = $("#ev-del"); del.hidden = !e; del.classList.remove("armed"); del.textContent = "삭제";
-  syncAllDay(); dlg.showModal(); if (!e) $("#ev-title").focus();
+  syncAllDay(); paintRep(); dlg.showModal(); if (!e) $("#ev-title").focus();
 }
 dlg.addEventListener("click", e=>{ const b = e.target.closest("[data-evcat]"); if (b){ evCat = b.dataset.evcat; paintCat(); } });
 dlg.addEventListener("close", ()=>render());
 $("#ev-allday").addEventListener("change", syncAllDay);
 $("#ev-cancel").addEventListener("click", ()=>dlg.close());
-$("#ev-sd").addEventListener("change", ()=>{ if ($("#ev-ed").value < $("#ev-sd").value) $("#ev-ed").value = $("#ev-sd").value; });
+$("#ev-sd").addEventListener("change", ()=>{
+  const sd = $("#ev-sd").value;
+  if ($("#ev-ed").value < sd) $("#ev-ed").value = sd;
+  /* 요일을 시작일 요일 하나만 골라 둔 상태면 시작일을 옮길 때 같이 옮긴다 */
+  if (sd && lastSd){ const ow = parseD(lastSd).getDay(); if (evDays.size===1 && evDays.has(ow)) evDays = new Set([parseD(sd).getDay()]); }
+  if (sd) lastSd = sd; paintRep();
+});
 $("#ev-st").addEventListener("change", ()=>{ const s = $("#ev-st").value; if (s && $("#ev-sd").value === $("#ev-ed").value && $("#ev-et").value < s){ const [h,mi] = s.split(":").map(Number); $("#ev-et").value = `${pad(Math.min(23,h+1))}:${pad(mi)}`; } });
-$("#ev-del").addEventListener("click", e=>{
-  const b = e.currentTarget;
-  if (!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent = "정말 삭제"; return; }
+function delWhole(){
   const old = S.docs[evEditing] || {};
   S.docs[evEditing] = {kind:"event", deleted:true, title:old.title||"", start:old.start||"", updated:Date.now()};
   saveNow(evEditing); dlg.close();
+}
+$("#ev-del").addEventListener("click", e=>{
+  const b = e.currentTarget;
+  if (isRep(S.docs[evEditing])){
+    const box = $("#ev-delopts"); box.hidden = !box.hidden;
+    box.querySelectorAll('[data-delm="one"],[data-delm="after"]').forEach(x=>x.hidden = !evOd);
+    $("#ev-delhint").textContent = evOd ? `${korDate(evOd)} 회차를 열었어요. 어떻게 지울까요?` : "반복 일정을 어떻게 지울까요?";
+    if (!box.hidden) box.scrollIntoView({block:"nearest", behavior:"smooth"});
+    return;
+  }
+  if (!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent = "정말 삭제"; return; }
+  delWhole();
+});
+$("#ev-delopts").addEventListener("click", e=>{
+  const b = e.target.closest("[data-delm]"); if (!b) return;
+  const m = b.dataset.delm, old = S.docs[evEditing];
+  if (m==="all" || !evOd) return delWhole();
+  const nd = clone(old); nd.updated = Date.now();
+  if (m==="one"){
+    nd.repeat.skip = [...new Set([...(nd.repeat.skip||[]), evOd])].sort();
+  } else {
+    /* 이 날부터 끝: 그 전날까지 남는 마지막 회차를 종료일로 삼는다 */
+    const left = expand(old, old.start, addDays(evOd, -1));
+    if (!left.length) return delWhole();
+    nd.repeat.until = left[left.length-1].start; delete nd.repeat.count;
+    if (nd.repeat.skip) nd.repeat.skip = nd.repeat.skip.filter(s=>s<=nd.repeat.until);
+  }
+  if (!hasAny(nd)) return delWhole();
+  S.docs[evEditing] = nd; saveNow(evEditing); dlg.close();
 });
 $("#evform").addEventListener("submit", e=>{
   e.preventDefault();
@@ -715,8 +838,28 @@ $("#evform").addEventListener("submit", e=>{
   if (!start) return err("시작일을 골라 주세요.");
   if (end < start || (!allDay && end===start && et && st && et < st)) return err("종료가 시작보다 빨라요. 날짜와 시간을 확인해 주세요.");
   const id = evEditing || "ev-" + rid();
+  let repeat = null;
+  if (evRep){
+    const days = [...evDays].sort((a,b)=>a-b);
+    if (!days.length) return err("반복할 요일을 하나 이상 골라 주세요.");
+    if (diffDays(start, end) >= 7) return err("반복 일정은 7일보다 짧아야 해요.");
+    repeat = {freq:"weekly", interval:evRep, days};
+    if (evEndM==="until"){
+      const u = $("#ev-until").value;
+      if (!u) return err("반복을 끝낼 날짜를 골라 주세요.");
+      if (u < start) return err("반복 종료일이 시작일보다 빨라요.");
+      repeat.until = u;
+    } else if (evEndM==="count"){
+      const c = Math.round(Number($("#ev-count").value));
+      if (!(c >= 1 && c <= 500)) return err("반복 횟수는 1~500번으로 넣어 주세요.");
+      repeat.count = c;
+    }
+    const oldSkip = (S.docs[id]?.repeat?.skip || []).filter(s=>s >= start);
+    if (oldSkip.length) repeat.skip = oldSkip;
+    if (!hasAny({start, end, repeat})) return err("이 조건으로는 반복되는 날이 없어요. 요일과 종료일을 확인해 주세요.");
+  }
   S.docs[id] = {kind:"event", title, cat:evCat, allDay, start, end, startTime: allDay?"":st, endTime: allDay?"":et,
-    place:$("#ev-place").value.trim(), memo:$("#ev-memo").value.trim(), created: S.docs[id]?.created || Date.now(), updated: Date.now()};
+    place:$("#ev-place").value.trim(), memo:$("#ev-memo").value.trim(), ...(repeat ? {repeat} : {}), created: S.docs[id]?.created || Date.now(), updated: Date.now()};
   saveNow(id);
   const d = parseD(start); S.calY = d.getFullYear(); S.calM = d.getMonth(); S.calSel = start;
   dlg.close();
